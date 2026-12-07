@@ -110,10 +110,11 @@ def chart_csv(spec):
     else:
         w.writerow(["series", "x", "y", "lower", "upper"])
         for s in spec["series"]:
+            lower=s.get("lower") or [None]*len(s["x"])
+            upper=s.get("upper") or [None]*len(s["x"])
             for i, (x, y) in enumerate(zip(s["x"], s["y"])):
                 w.writerow([canonical(s["name"]).decode(), x, y,
-                            s.get("lower", [None]*len(s["x"]))[i],
-                            s.get("upper", [None]*len(s["x"]))[i]])
+                            lower[i], upper[i]])
     return stream.getvalue().encode()
 
 

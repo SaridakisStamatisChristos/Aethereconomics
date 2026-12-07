@@ -299,7 +299,7 @@ async function watch(id){
 async function submit(request){const r=await api("/api/run",request);message("Submitted local job "+r.id.slice(0,8)+".");await watch(r.id)}
 async function initialize(){
  token=(await api("/api/session")).token;catalog=await api("/api/models");examples=await api("/api/examples");
- options($("gallery"),examples.map(e=>[e.id,e.title]));$("health").textContent="· connected";
+ options($("gallery"),examples.map(e=>[e.id,e.title]));
  loadModel("linear_market");await refreshSaved();await refreshJobs();
  $("model-search").oninput=renderModels;
  $("load-example").onclick=guard(()=>{const e=examples.find(x=>x.id===$("gallery").value);if(!e)throw new Error("Choose an example");loadProject(e.project);$("guide").textContent=e.guide;$("project-name").value="";$("revision").textContent="Unsaved example";message(e.guide)});
@@ -321,5 +321,6 @@ async function initialize(){
  $("compare").onclick=guard(async()=>{if(!baseline)throw new Error("Pin a baseline first");project=collect();await submit({kind:"compare",project:baseline,alternative:project,metric:$("compare-metric").value||null})});
  $("sweep").onclick=guard(async()=>{project=collect();const parameter=$("sweep-parameter").value,metric=$("sweep-metric").value;if(!parameter||!metric)throw new Error("Choose a scalar parameter and result metric");await submit({kind:"sweep",project,parameter,metric,grid:parseStrict($("sweep-grid").value)})});
  $("cancel").onclick=guard(async()=>{if(!active)return;const r=await api("/api/jobs/"+active+"/cancel",{});renderJob(r);message(r.message||"Cancellation recorded.")});
+ $("health").textContent="· connected";
 }
 guard(initialize)();

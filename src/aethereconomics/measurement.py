@@ -71,6 +71,10 @@ class EconomicSeries(StrictModel):
           "labels":["2020","2021","2022","2023","2024"],"deflator":[100,105,110,115,120],
           "deflator_base_label":"2020","index_base":0})
 def economic_series(p,s):
+    if p.deflator is not None and p.deflator_base_label in p.labels:
+        base=p.deflator[p.labels.index(p.deflator_base_label)]
+        if base is None or not math.isclose(base,100,rel_tol=s.tolerance):
+            raise ScientificFailure("invalid","deflator must equal 100 at its declared observed base")
     x=p.values
     growth=[None]; logdiff=[None]
     for a,b in zip(x,x[1:]):

@@ -80,6 +80,8 @@ def parse_json(data: bytes | str):
 
 
 def canonical(value) -> bytes:
+    if isinstance(value, Result):
+        value.verify_digest()
     if isinstance(value, BaseModel):
         value = value.model_dump(mode="json")
     check_json(value)

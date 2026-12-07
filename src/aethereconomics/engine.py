@@ -9,7 +9,7 @@ import platform
 from pydantic import ValidationError
 
 from .contracts import (ContractError, Number, Project, Result, ScientificFailure,
-                        Settings, Status, StrictModel, Unit, canonical, digest)
+                        Settings, Status, StrictModel, Unit, TimeAxis, canonical, digest)
 
 
 @dataclass(frozen=True)
@@ -92,6 +92,7 @@ def validate(project):
         if metric not in model.units or model.units[metric] != unit:
             raise ContractError(f"incompatible or unknown unit for {metric}")
     parameters=dict(project.parameters)
+    axes=[]
     for field,binding in project.bindings.items():
         if field in parameters:
             raise ContractError(f"dataset binding conflicts with literal parameter {field}")
@@ -99,22 +100,45 @@ def validate(project):
         if dataset is None or set(binding.columns)-set(dataset.columns):
             raise ContractError("dataset binding refers to missing dataset or column")
         values=[dataset.columns[k] for k in binding.columns]
+        if dataset.time.labels:
+            axes.append(dataset.time)
         if project.time.labels and dataset.time.labels and project.time!=dataset.time:
             raise ContractError("bound dataset time axis differs from experiment axis")
         parameters[field]=list(values[0]) if binding.orientation=="vector" else [list(row) for row in zip(*values)]
-    return project, model, model.schema.model_validate(parameters)
+    if axes and any(axis!=axes[0] for axis in axes):
+        raise ContractError("bound datasets have incompatible time axes")
+    params=model.schema.model_validate(parameters)
+    labels=getattr(params,"labels",None)
+    declared=project.time if project.time.labels else axes[0] if axes else None
+    if declared and labels is not None and list(labels)!=declared.labels:
+        raise ContractError("model labels differ from declared time axis")
+    return project, model, params
 
 
 def run(project) -> Result:
-    project = Project.model_validate(project)
+    project = Project.model_validate_json(canonical(Project.model_validate(project)))
     model = load_models().get(project.model_id)
     if model is None:
         raise ContractError(f"unknown model: {project.model_id}")
     status, warnings, values = Status.OK, [], {}
+    units=dict(model.units)
+    axis=project.time
     try:
         _, _, params = validate(project)
         values, warnings = model.function(params, project.settings)
         canonical(values)
+        if not axis.labels:
+            axes=[project.datasets[b.dataset].time for b in project.bindings.values()
+                  if project.datasets[b.dataset].time.labels]
+            if axes:
+                axis=axes[0]
+            elif "labels" in values:
+                axis=TimeAxis(labels=[str(x) for x in values["labels"]])
+            elif "period" in values:
+                axis=TimeAxis(labels=[str(x) for x in values["period"]])
+        if model.name=="price_indices":
+            units={k:u.model_copy(update={"price_base":values["base_label"]})
+                   for k,u in units.items()}
     except ValidationError as exc:
         status, warnings = Status.INVALID, [str(exc)]
         values = {}
@@ -128,11 +152,12 @@ def run(project) -> Result:
                   input_sha256=digest(project), input=project,
                   parameter_domain=model.schema.model_json_schema(),
                   dependencies=dependencies(), status=status, warnings=warnings,
-                  values=values, units=model.units, time=project.time,
+                  values=values, units=units, time=axis,
                   evidence_type=model.evidence_type)
 
 
 def compare(baseline: Result, alternative: Result, metric: str):
+    baseline.verify_digest(); alternative.verify_digest()
     if (baseline.model_id, baseline.model_version, baseline.evidence_type,
         baseline.time) != (alternative.model_id, alternative.model_version,
                             alternative.evidence_type, alternative.time):

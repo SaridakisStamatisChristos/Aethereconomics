@@ -6,3 +6,7 @@ A–D scoped CI succeeded at 2f9356e5 (47781273967), 5779827e (47781685614), daa
 ## F1–F2 implementation increment
 
 Lossless typed CSV, chart JSON/CSV/SVG/PNG, self-contained HTML, hash-checked ZIP, raw provenance, replay and optional FFmpeg implemented. Scoped CI pending; F3 scientific adversarial audit, F4 benchmarks and packaging, F5 native qualification remain. Master handoff copied exactly (Git blob 094ecdae7eef5a2bd7bb9a427f4cc54762400272).
+
+## F3 adversarial increment
+
+Exact rational 2x2 payoff geometry avoids overflow; run snapshots and artifact integrity checks; resolved index bases and inferred time axes protect comparison semantics. Fixed browser initialization readiness race and chart CSV complexity. F1 scoped CI 47786583703 passed; F2 run 47786780714 pending at observation. Native full matrix not yet executed.

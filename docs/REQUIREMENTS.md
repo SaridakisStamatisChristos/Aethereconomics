@@ -29,9 +29,9 @@ All acceptance criteria derive from the 2026-12-06 independent master handoff. A
 | E3 | E1,E2 | Compatible comparison, deltas, sweeps, distinct evidence classes | IMPLEMENTED_UNVERIFIED |
 | E4 | E1,E2 | Bounded responsive runs, cancellation/recovery, accessible errors | IMPLEMENTED_UNVERIFIED |
 | E5 | E1–E4 | 18+ editable examples, every model covered, browser smoke | IMPLEMENTED_UNVERIFIED |
-| F1 | E5 | JSON/CSV/SVG/PNG/self-contained HTML, semantic replay | OPEN |
-| F2 | E5,F1 | Research bundle, manifest, replay, optional trajectory FFmpeg | OPEN |
-| F3 | A5,B5,C5,D5,E5,F1,F2 | Analytic/property/adversarial tests, native matrix, offline wheel, independence | OPEN |
+| F1 | E5 | JSON/CSV/SVG/PNG/self-contained HTML, semantic replay | IMPLEMENTED_UNVERIFIED |
+| F2 | E5,F1 | Research bundle, manifest, replay, optional trajectory FFmpeg | IMPLEMENTED_UNVERIFIED |
+| F3 | A5,B5,C5,D5,E5,F1,F2 | Analytic/property/adversarial tests, native matrix, offline wheel, independence | IMPLEMENTED_UNVERIFIED |
 | F4 | F1,F2,F3 | Repeat benchmarks, peak memory, graphical README, license and notices | OPEN |
 | F5 | F1–F4 | Exact SHA full qualification, independent reruns, closure ledger and notes | OPEN |
 

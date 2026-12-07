@@ -34,6 +34,9 @@ def main(argv=None):
     server.add_argument("--port",type=int,default=8765)
     server.add_argument("--workers",type=int,default=2)
     sub.add_parser("gallery")
+    exp = sub.add_parser("export")
+    exp.add_argument("result", type=Path)
+    exp.add_argument("directory", type=Path)
     args = parser.parse_args(argv)
     exit_code = 0
     try:
@@ -41,6 +44,9 @@ def main(argv=None):
             from .workbench import serve
             serve(args.root,args.port,args.workers)
             return 0
+        elif args.command=="export":
+            from .exports import export_result
+            value=export_result(load_result(args.result), args.directory)
         elif args.command=="gallery":
             from .gallery import gallery
             value=gallery()

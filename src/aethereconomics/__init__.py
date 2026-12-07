@@ -6,3 +6,6 @@ from .project import ProjectStore, load_project, load_result
 __all__ = ["Project", "Dataset", "Unit", "TimeAxis", "Settings", "Result",
            "Status", "run", "compare", "sweep", "validate", "doctor",
            "model_catalog", "ProjectStore", "load_project", "load_result"]
+
+from .exports import export_result
+__all__.append("export_result")

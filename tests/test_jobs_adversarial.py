@@ -47,3 +47,13 @@ def test_recovery_marks_interruption(tmp_path):
         assert jobs.get("a"*32)["status"]=="interrupted"
     finally:
         jobs.close()
+
+def test_exclusive_workbench_root(tmp_path):
+    a=Jobs(tmp_path,workers=1)
+    try:
+        with pytest.raises(ContractError,match="already in use"):
+            Jobs(tmp_path,workers=1)
+    finally:
+        a.close()
+    b=Jobs(tmp_path,workers=1)
+    b.close()

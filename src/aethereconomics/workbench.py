@@ -10,6 +10,7 @@ from pathlib import Path
 import re
 import secrets
 import threading
+import tempfile
 from urllib.parse import urlsplit
 from .contracts import MAX_JSON, ContractError, Project, canonical, digest, parse_json
 from .data import import_csv, inspect
@@ -32,6 +33,7 @@ class LocalServer(ThreadingHTTPServer):
         self.root.mkdir(parents=True,exist_ok=True)
         self.token=secrets.token_urlsafe(32)
         self.request_slots=threading.BoundedSemaphore(16)
+        self.export_slot=threading.BoundedSemaphore(1)
         super().__init__(("127.0.0.1",port),Handler)
         try:
             self.jobs=Jobs(self.root,workers=workers)
@@ -147,6 +149,25 @@ class Handler(BaseHTTPRequestHandler):
                 store=self.server.project_store(path.removeprefix("/api/projects/"))
                 p=store.load()
                 data={"project":p.model_dump(mode="json"),"revision":digest(p)}
+            elif path.startswith("/api/export/"):
+                h=path.removeprefix("/api/export/")
+                if not re.fullmatch(r"[a-f0-9]{64}",h):
+                    raise ContractError("invalid run hash")
+                raw=read_bounded(contained(self.server.root,f"runs/{h}.json"))
+                if hashlib.sha256(raw).hexdigest()!=h:
+                    raise ContractError("run artifact tampered")
+                if not self.server.export_slot.acquire(blocking=False):
+                    raise ContractError("another export is active")
+                try:
+                    from .bundles import create_bundle
+                    from .exports import MAX_EXPORT
+                    with tempfile.TemporaryDirectory() as temp:
+                        target=Path(temp)/"research.zip"
+                        create_bundle(parse_json(raw),target,self.server.root)
+                        data=read_bounded(target,MAX_EXPORT)
+                    return self.respond(200,data,"application/zip")
+                finally:
+                    self.server.export_slot.release()
             elif path.startswith("/api/runs/"):
                 h=path.removeprefix("/api/runs/")
                 if not re.fullmatch(r"[a-f0-9]{64}",h):

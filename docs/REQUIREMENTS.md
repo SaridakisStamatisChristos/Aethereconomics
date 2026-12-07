@@ -32,8 +32,8 @@ All acceptance criteria derive from the 2026-12-06 independent master handoff. A
 | F1 | E5 | JSON/CSV/SVG/PNG/self-contained HTML, semantic replay | IMPLEMENTED_UNVERIFIED |
 | F2 | E5,F1 | Research bundle, manifest, replay, optional trajectory FFmpeg | IMPLEMENTED_UNVERIFIED |
 | F3 | A5,B5,C5,D5,E5,F1,F2 | Analytic/property/adversarial tests, native matrix, offline wheel, independence | IMPLEMENTED_UNVERIFIED |
-| F4 | F1,F2,F3 | Repeat benchmarks, peak memory, graphical README, license and notices | OPEN |
-| F5 | F1–F4 | Exact SHA full qualification, independent reruns, closure ledger and notes | OPEN |
+| F4 | F1,F2,F3 | Repeat benchmarks, peak memory, graphical README, license and notices | IMPLEMENTED_UNVERIFIED |
+| F5 | F1–F4 | Exact SHA full qualification, independent reruns, closure ledger and notes | IMPLEMENTED_UNVERIFIED |
 
 ## Assumptions
 - Standard Python browser server with local-only binding planned; no SaaS infrastructure.

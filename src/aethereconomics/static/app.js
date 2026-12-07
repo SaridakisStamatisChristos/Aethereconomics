@@ -265,6 +265,8 @@ function resultBlock(item,label){
  const r=item.result,root=el("section",undefined,"result-block"),head=el("div",undefined,"result-head");
  head.append(el("h3",label||title(r.model_id)),el("span",r.status+" · "+r.evidence_type,"pill"));root.append(head);
  root.append(el("p","Run SHA-256: "+item.sha256,"mono muted small"));
+ const download=el("a","Download result JSON");download.href="/api/runs/"+item.sha256;download.download=item.sha256+".json";root.append(download);
+ const bundle=el("a","Download research ZIP");bundle.href="/api/export/"+item.sha256;bundle.download=item.sha256+".zip";const exportLine=el("p");exportLine.append(bundle);root.append(exportLine);
  const warn=el("div",undefined,"warning-list");for(const w of r.warnings||[])warn.append(el("p",w));if(warn.childNodes.length)root.append(warn);
  const metrics=el("div",undefined,"metric-grid");
  for(const [k,v] of Object.entries(r.values||{})){if(typeof v!=="number"&&typeof v!=="boolean"&&typeof v!=="string"&&v!==null)continue;const m=el("div",undefined,"metric");m.append(el("span",title(k)),el("strong",fmt(v)));const u=r.units?.[k];if(u)m.append(el("span",u.quantity+" · "+u.scale));metrics.append(m)}

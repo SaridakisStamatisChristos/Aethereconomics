@@ -4,6 +4,7 @@ from __future__ import annotations
 from concurrent.futures import ThreadPoolExecutor
 from copy import deepcopy
 import re
+import os
 import threading
 import time
 import uuid
@@ -23,6 +24,21 @@ class Jobs:
             raise ValueError("invalid bounded job configuration")
         self.root=Path(root).resolve()
         self.store=ProjectStore(self.root)
+        self._session=contained(self.root,".workbench.lock").open("a+b")
+        try:
+            if os.name=="nt":
+                import msvcrt
+                self._session.seek(0)
+                if not self._session.read(1):
+                    self._session.write(b"0");self._session.flush()
+                self._session.seek(0)
+                msvcrt.locking(self._session.fileno(),msvcrt.LK_NBLCK,1)
+            else:
+                import fcntl
+                fcntl.flock(self._session.fileno(),fcntl.LOCK_EX|fcntl.LOCK_NB)
+        except OSError as exc:
+            self._session.close()
+            raise ContractError("workbench root already in use") from exc
         self.directory=contained(self.root,"jobs")
         self.directory.mkdir(exist_ok=True)
         self.lock=threading.RLock()
@@ -184,3 +200,4 @@ class Jobs:
 
     def close(self):
         self.pool.shutdown(wait=True,cancel_futures=False)
+        self._session.close()

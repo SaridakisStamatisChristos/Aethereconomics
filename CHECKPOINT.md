@@ -10,3 +10,7 @@ Lossless typed CSV, chart JSON/CSV/SVG/PNG, self-contained HTML, hash-checked ZI
 ## F3 adversarial increment
 
 Exact rational 2x2 payoff geometry avoids overflow; run snapshots and artifact integrity checks; resolved index bases and inferred time axes protect comparison semantics. Fixed browser initialization readiness race and chart CSV complexity. F1 scoped CI 47786583703 passed; F2 run 47786780714 pending at observation. Native full matrix not yet executed.
+
+## F4/F5 qualification candidate
+
+F2 and F3 scoped runs 47786780714 and 47786994293 succeeded. F4 benchmark job 47787263722 started at d6bd8cd9a048bc412f5e245b4adff8b59d394abe. F5 adds native 4-cell clean wheel/browser qualification, network guards, license inventory, wheel hashes, independent rerun, screenshots, and browser research ZIP export. Do not mark the release verified before exact-SHA native checks and remaining evidence review. No merge or tag.

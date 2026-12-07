@@ -1,0 +1,92 @@
+{
+  "environment": {
+    "dependencies": {
+      "python": "3.11.18",
+      "numpy": "2.2.6",
+      "scipy": "1.15.3",
+      "pandas": "2.2.3",
+      "statsmodels": "0.14.4",
+      "pydantic": "2.11.7",
+      "matplotlib": "3.10.3",
+      "aethereconomics": "0.1.0"
+    },
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+    "target_python": true,
+    "missing": [],
+    "models": [
+      "cobb_douglas",
+      "diagnostic_sum",
+      "difference_in_differences",
+      "economic_series",
+      "firm_market",
+      "forecast_evaluation",
+      "is_lm",
+      "leontief",
+      "linear_dynamics",
+      "linear_market",
+      "linear_regression",
+      "national_accounts",
+      "normal_form_game",
+      "price_indices",
+      "randomized_means",
+      "ricardian_trade",
+      "small_open_tariff",
+      "solow",
+      "weighted_inequality"
+    ]
+  },
+  "machine": "x86_64",
+  "seed": 42,
+  "repeats": 3,
+  "memory_convention": "tracemalloc Python allocations; excludes some native BLAS allocations",
+  "workloads": {
+    "sweep_50": {
+      "seconds": [
+        0.6301092159999939,
+        0.6229459770000005,
+        0.6307592470000003
+      ],
+      "python_peak_bytes": 2325571,
+      "semantic_sha256": "0da76330a6aefc71783ffb48d76bf0caa97444e3ca069c7f6a390695f195c68e"
+    },
+    "io_80": {
+      "seconds": [
+        0.047802020000005996,
+        0.04822138900000539,
+        0.04732157800000891
+      ],
+      "python_peak_bytes": 1469653,
+      "semantic_sha256": "f22e5354b36b8c4a86066a2d725da9007467d3f27131c7fe16354c783687be58"
+    },
+    "ols_5000x3": {
+      "seconds": [
+        0.22931341000000316,
+        0.23126305499999944,
+        0.23144657899999288
+      ],
+      "python_peak_bytes": 6071127,
+      "semantic_sha256": "b21d31cdc4d06acb7f82421763e44e7ecb730254d21f04f112072786d632884f"
+    },
+    "forecast_240": {
+      "seconds": [
+        0.03133205299999986,
+        0.032082584000008296,
+        0.03308393600001125
+      ],
+      "python_peak_bytes": 1047315,
+      "semantic_sha256": "33ba87d4da5d36f21e9d07658f708ba4df649b9c0eb98bfa4e479933fa282a31"
+    },
+    "report_market": {
+      "seconds": [
+        0.5391562650000026,
+        0.5304771429999988,
+        0.550467777999998
+      ],
+      "python_peak_bytes": 1902806,
+      "semantic_sha256": "2cced43186a9f4c98d92cf204e0fd45b64057edf96294a4badac7ebb63ed35f9"
+    }
+  },
+  "source_sha": "d6bd8cd9a048bc412f5e245b4adff8b59d394abe",
+  "run_id": 47787263722,
+  "job_id": 146520453950
+}

@@ -6,6 +6,10 @@ Local-first, CPU-only, offline after installing dependencies. Python SDK, CLI an
 
 > Development candidate. Release qualification is recorded in [the requirement register](docs/REQUIREMENTS.md) and [checkpoint](CHECKPOINT.md). No release tag or merge is implied.
 
+![Actual computed scientific results](docs/assets/scientific-preview.svg)
+
+[Raw benchmark measurements](docs/evidence/benchmark-results.json) · [Figure source data](docs/evidence/preview-data.json) · [Observed benchmark CI](https://github.com/SaridakisStamatisChristos/Aethereconomics/actions/runs/47787263722)
+
 ## Architecture
 
 ```mermaid

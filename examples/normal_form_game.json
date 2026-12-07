@@ -1,0 +1,1 @@
+{"model_id":"normal_form_game","title":"Matching pennies","parameters":{"row_payoffs":[[1,-1],[-1,1]],"column_payoffs":[[-1,1],[1,-1]]}}

@@ -1,0 +1,1 @@
+{"model_id":"linear_market","title":"Tax wedge and welfare","parameters":{"demand_intercept":100,"demand_slope":2,"supply_intercept":20,"supply_slope":2,"tax":10}}

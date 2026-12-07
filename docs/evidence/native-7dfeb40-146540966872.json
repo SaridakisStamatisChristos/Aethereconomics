@@ -1,0 +1,144 @@
+{
+  "run_id": 47793382185,
+  "job_id": 146540966872,
+  "runner": "Ubuntu / Python 3.11",
+  "full_suite": {
+    "passed": 60,
+    "skipped": 1,
+    "failed": 0,
+    "optional_skip": "FFmpeg absent"
+  },
+  "critical_reruns": 45,
+  "source_sha": "7dfeb40a76951ff3f1f35755e9f532e328b0734a",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+  "python": "3.11.18",
+  "machine": "x86_64",
+  "wheel": "aethereconomics-0.1.0-py3-none-any.whl",
+  "wheel_sha256": "c025d540bc0adb9e71989b86c957baeac85f7432c2c308fdfe8321dde0e0abe3",
+  "commands": [
+    [
+      "/opt/hostedtoolcache/Python/3.11.18/x64/bin/python",
+      "-m",
+      "pip",
+      "wheel",
+      "--no-deps",
+      "--wheel-dir",
+      "/tmp/tmpek0f3p81/wheels",
+      "/home/runner/work/Aethereconomics/Aethereconomics"
+    ],
+    [
+      "/opt/hostedtoolcache/Python/3.11.18/x64/bin/python",
+      "-m",
+      "pip",
+      "download",
+      "--only-binary=:all:",
+      "-c",
+      "/home/runner/work/Aethereconomics/Aethereconomics/constraints.txt",
+      "--dest",
+      "/tmp/tmpek0f3p81/wheels",
+      "/tmp/tmpek0f3p81/wheels/aethereconomics-0.1.0-py3-none-any.whl[test,browser]"
+    ],
+    [
+      "/tmp/tmpek0f3p81/venv/bin/python",
+      "-m",
+      "pip",
+      "install",
+      "--no-index",
+      "--find-links",
+      "/tmp/tmpek0f3p81/wheels",
+      "-c",
+      "/home/runner/work/Aethereconomics/Aethereconomics/constraints.txt",
+      "/tmp/tmpek0f3p81/wheels/aethereconomics-0.1.0-py3-none-any.whl[test,browser]"
+    ],
+    [
+      "/tmp/tmpek0f3p81/venv/bin/python",
+      "-m",
+      "pip",
+      "check"
+    ],
+    [
+      "/tmp/tmpek0f3p81/venv/bin/python",
+      "-m",
+      "playwright",
+      "install",
+      "--with-deps",
+      "chromium"
+    ],
+    [
+      "/tmp/tmpek0f3p81/venv/bin/python",
+      "-c",
+      "import aethereconomics, pathlib, sys; p=pathlib.Path(aethereconomics.__file__).resolve(); assert pathlib.Path(sys.prefix).resolve() in p.parents, p; print(p)"
+    ],
+    [
+      "/tmp/tmpek0f3p81/venv/bin/python",
+      "-m",
+      "pytest",
+      "/home/runner/work/Aethereconomics/Aethereconomics/tests",
+      "-q",
+      "--junitxml",
+      "/home/runner/work/Aethereconomics/Aethereconomics/qualification-artifacts/tests.xml"
+    ],
+    [
+      "/tmp/tmpek0f3p81/venv/bin/python",
+      "-m",
+      "aethereconomics.cli",
+      "doctor"
+    ],
+    [
+      "/tmp/tmpek0f3p81/venv/bin/python",
+      "-m",
+      "aethereconomics.cli",
+      "run",
+      "/home/runner/work/Aethereconomics/Aethereconomics/examples/diagnostic_sum.json",
+      "--output",
+      "/home/runner/work/Aethereconomics/Aethereconomics/qualification-artifacts/diagnostic.json"
+    ],
+    [
+      "/tmp/tmpek0f3p81/venv/bin/python",
+      "-m",
+      "aethereconomics.cli",
+      "bundle",
+      "/home/runner/work/Aethereconomics/Aethereconomics/qualification-artifacts/diagnostic.json",
+      "/home/runner/work/Aethereconomics/Aethereconomics/qualification-artifacts/diagnostic.zip"
+    ],
+    [
+      "/tmp/tmpek0f3p81/venv/bin/python",
+      "-m",
+      "aethereconomics.cli",
+      "replay",
+      "/home/runner/work/Aethereconomics/Aethereconomics/qualification-artifacts/diagnostic.zip"
+    ],
+    [
+      "/tmp/tmpek0f3p81/venv/bin/python",
+      "-m",
+      "pytest",
+      "/home/runner/work/Aethereconomics/Aethereconomics/tests/test_jobs_adversarial.py",
+      "/home/runner/work/Aethereconomics/Aethereconomics/tests/test_release_adversarial.py",
+      "/home/runner/work/Aethereconomics/Aethereconomics/tests/test_empirical.py",
+      "/home/runner/work/Aethereconomics/Aethereconomics/tests/test_micro.py",
+      "/home/runner/work/Aethereconomics/Aethereconomics/tests/test_macro.py",
+      "/home/runner/work/Aethereconomics/Aethereconomics/tests/test_acceptance_closure.py",
+      "/home/runner/work/Aethereconomics/Aethereconomics/tests/test_scientific_properties.py",
+      "-q",
+      "--junitxml",
+      "/home/runner/work/Aethereconomics/Aethereconomics/qualification-artifacts/independent-rerun.xml"
+    ],
+    [
+      "/tmp/tmpek0f3p81/venv/bin/python",
+      "/home/runner/work/Aethereconomics/Aethereconomics/scripts/license_inventory.py",
+      "/home/runner/work/Aethereconomics/Aethereconomics/qualification-artifacts/license-inventory.json"
+    ]
+  ],
+  "network_scope": "no-index wheel install; Python socket guard and browser request routing; not OS-level air gap",
+  "artifacts": {
+    "installed-versions.txt": "59f656e43e438f71cf9208f2fa5b9e2b47a627e03741d234da28c94a384ed75b",
+    "diagnostic.json": "5d97dd864feebe4f7836d69fc16f81fdc824d7d5dde7ed00ccecc281f7da3dff",
+    "independent-rerun.xml": "7cb74a3ec2a288b05e25c8b0f6a93208cf1923303e6b4cb8b7d6370e247a2b02",
+    "workbench.png": "789f82660a976c02c8bfeb6c4e43ca68fddba16d8a444245801c72dd3e569a6e",
+    "diagnostic.zip": "74dcac2406502714394567e320a320cbbc8e4f374614fd605821ad1266f74924",
+    "tests.xml": "6225ce99f0b70b67307bbf0441b7654ca8be8e212f189ff6c2c9fa2374878d87",
+    "license-inventory.json": "f41dbccd64a633b6dff221d7fd984ec62ffadb1e1849cb5a63f64a6324a02b00",
+    "workbench-data.png": "947307c059a857739a9884e5c20411ccb2b74d6f33a26ec014fadc7841c5d2a8",
+    "aethereconomics-0.1.0-py3-none-any.whl": "c025d540bc0adb9e71989b86c957baeac85f7432c2c308fdfe8321dde0e0abe3"
+  }
+}

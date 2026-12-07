@@ -1,0 +1,28 @@
+{
+  "model_id": "leontief",
+  "title": "leontief",
+  "parameters": {
+    "coefficients": [
+      [
+        0.2,
+        0.1
+      ],
+      [
+        0.3,
+        0.2
+      ]
+    ],
+    "final_demand": [
+      100,
+      80
+    ],
+    "shock": [
+      10,
+      0
+    ],
+    "sectors": [
+      "Industry",
+      "Services"
+    ]
+  }
+}

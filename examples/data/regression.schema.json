@@ -1,0 +1,21 @@
+{
+  "columns": [
+    {
+      "source": "x",
+      "name": "x",
+      "kind": "number"
+    },
+    {
+      "source": "y",
+      "name": "y",
+      "kind": "number"
+    },
+    {
+      "source": "weight",
+      "name": "weight",
+      "kind": "number"
+    }
+  ],
+  "source": "synthetic regression fixture",
+  "license": "CC0-1.0"
+}

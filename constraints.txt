@@ -1,0 +1,8 @@
+# Candidate constraints for Python 3.11/3.12; qualified by CI, not a fully transitive lock.
+numpy==2.2.6
+scipy==1.15.3
+pandas==2.2.3
+statsmodels==0.14.4
+pydantic==2.11.7
+matplotlib==3.10.3
+pytest==8.3.5

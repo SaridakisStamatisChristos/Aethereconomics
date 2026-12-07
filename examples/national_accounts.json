@@ -1,0 +1,20 @@
+{
+  "model_id": "national_accounts",
+  "title": "national accounts",
+  "parameters": {
+    "consumption": 600,
+    "investment": 150,
+    "government_purchases": 200,
+    "exports": 100,
+    "imports": 50,
+    "transfers": 80,
+    "income_gdp": 990,
+    "real_gdp": 950,
+    "previous_real_gdp": 900,
+    "capital": 500,
+    "previous_capital": 480,
+    "labor": 100,
+    "previous_labor": 98,
+    "capital_share": 0.35
+  }
+}

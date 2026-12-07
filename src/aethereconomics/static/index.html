@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AetherEconomics · Scientific Workbench</title>
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<header class="masthead">
+<div class="brand"><div class="brand-symbol" aria-hidden="true">Æ</div><div><h1>AetherEconomics</h1><p>Independent computational economics laboratory</p></div></div>
+<div class="local-indicator"><span class="dot"></span> Local execution <span id="health">· connecting</span></div>
+</header>
+<div class="shell">
+<aside class="sidebar" aria-label="Model catalog">
+<h2>Model library</h2>
+<label for="model-search" class="sr">Search models</label>
+<input id="model-search" type="search" placeholder="Search models…">
+<div id="model-list"></div>
+<h2>Guided experiments</h2>
+<label for="gallery" class="sr">Example</label>
+<select id="gallery"></select>
+<button id="load-example" class="secondary wide">Load editable example</button>
+<p id="guide" class="muted small"></p>
+<h2>Saved experiments</h2>
+<select id="saved-projects" aria-label="Saved experiment"></select>
+<button id="load-saved" class="secondary wide">Open saved revision</button>
+<h2>Recent jobs</h2>
+<div id="job-list" class="job-list"></div>
+<button id="refresh-jobs" class="ghost wide">Refresh jobs</button>
+</aside>
+<main>
+<section class="welcome">
+<div><p class="eyebrow">SCIENTIFIC WORKBENCH</p><h2 id="model-title">Loading models…</h2><p id="model-description"></p></div>
+<span id="evidence-type" class="pill"></span>
+</section>
+<div id="message" role="status" aria-live="polite" class="message">Initializing local session…</div>
+<section class="panel" aria-labelledby="editor-heading">
+<div class="section-head"><div><p class="eyebrow">01 / EXPERIMENT</p><h2 id="editor-heading">Model parameters</h2></div><div class="button-row"><button id="validate" class="secondary">Validate</button><button id="run" class="primary">Run experiment</button></div></div>
+<div class="project-controls">
+<label>Experiment title<input id="project-title" maxlength="160"></label>
+<label>Save as<input id="project-name" placeholder="experiment-01" pattern="[A-Za-z0-9][A-Za-z0-9_-]{0,63}"></label>
+<button id="save-project" class="secondary">Save revision</button>
+</div>
+<p id="revision" class="mono muted small">Unsaved experiment</p>
+<div id="parameters" class="parameter-grid"></div>
+<details class="fold"><summary>Solver settings, units and time axis</summary>
+<div class="parameter-grid">
+<label>Random seed<input type="number" id="seed" min="0" max="4294967295" step="1"></label>
+<label>Numerical tolerance<input type="number" id="tolerance" min="0" max="0.01" step="any"></label>
+<label>Maximum iterations<input type="number" id="iterations" min="1" max="100000" step="1"></label>
+<label class="span2">Declared result units (JSON)<textarea id="units" rows="3" spellcheck="false"></textarea></label>
+<label class="span2">Time axis (JSON)<textarea id="time-axis" rows="3" spellcheck="false"></textarea></label>
+</div>
+</details>
+</section>
+<section class="panel">
+<div class="section-head"><div><p class="eyebrow">02 / DATA</p><h2>Dataset laboratory</h2></div></div>
+<p class="muted">Import local UTF-8 CSV bytes. Set types explicitly; missing values are never filled automatically.</p>
+<details class="fold"><summary>Import and map columns</summary>
+<div class="parameter-grid">
+<label class="span2">CSV file<input id="csv-file" type="file" accept=".csv,.tsv,text/csv,text/tab-separated-values"></label>
+<label>Delimiter<select id="csv-delimiter"><option value=",">Comma</option><option value=";">Semicolon</option><option value="tab">Tab</option></select></label>
+<label>Decimal separator<select id="csv-decimal"><option value=".">Dot</option><option value=",">Comma</option></select></label>
+<label>Dataset name<input id="dataset-name" value="data"></label>
+<label>Missing tokens (JSON)<input id="missing-tokens" value='[""]'></label>
+<label>Source<input id="dataset-source" value="Local CSV import"></label>
+<label>License / usage rights<input id="dataset-license" value="User-supplied; rights not inferred"></label>
+<label>Frequency<select id="data-frequency"><option>none</option><option>day</option><option>month</option><option>quarter</option><option>year</option></select></label>
+<label>Single-series date column<select id="time-column"><option value="">None</option></select></label>
+</div>
+<div class="button-row"><button id="read-headers" class="secondary">Read CSV headers</button><button id="import-data" class="primary">Import dataset</button></div>
+<div id="column-map" class="table-wrap"></div>
+</details>
+<div id="dataset-preview"></div>
+<details class="fold"><summary>Bind dataset columns to model parameters</summary>
+<p class="muted small">A binding replaces a literal parameter with a named vector or a matrix of rows. Data and bindings are included in the experiment hash.</p>
+<div class="parameter-grid">
+<label>Parameter<select id="bind-parameter"></select></label>
+<label>Dataset<select id="bind-dataset"></select></label>
+<label>Columns (ordered by selection list)<select id="bind-columns" multiple size="4"></select></label>
+<label>Shape<select id="bind-orientation"><option value="vector">Vector / one column</option><option value="rows">Rows / multiple columns</option></select></label>
+</div>
+<button id="add-binding" class="secondary">Apply binding</button>
+<div id="bindings"></div>
+</details>
+</section>
+<section class="panel">
+<div class="section-head"><div><p class="eyebrow">03 / COUNTERFACTUAL</p><h2>Scenarios and sensitivity</h2></div></div>
+<div class="scenario-grid">
+<div><h3>Baseline comparison</h3><p id="baseline-label" class="muted small">No baseline pinned.</p>
+<label>Comparison metric<select id="compare-metric"></select></label>
+<div class="button-row"><button id="pin-baseline" class="secondary">Pin current baseline</button><button id="compare" class="primary">Compare scenarios</button></div></div>
+<div><h3>Parameter sweep</h3><label>Parameter<select id="sweep-parameter"></select></label>
+<label>Metric<select id="sweep-metric"></select></label>
+<label>Grid (JSON array)<input id="sweep-grid" value="[0, 5, 10, 15, 20]"></label>
+<button id="sweep" class="secondary">Run sweep</button>
+</div></div>
+</section>
+<section class="panel results" aria-labelledby="results-heading">
+<div class="section-head"><div><p class="eyebrow">04 / EVIDENCE</p><h2 id="results-heading">Scientific results</h2></div>
+<button id="cancel" class="secondary" disabled>Cancel active job</button></div>
+<div id="job-status" class="job-status" aria-live="polite">No run submitted.</div>
+<div id="results"><p class="empty">Run a model to inspect results, assumptions, diagnostics and figures.</p></div>
+</section>
+<footer>Local-first · CPU-capable · No telemetry or remote assets · Synthetic examples are not policy recommendations.</footer>
+</main>
+</div>
+</body></html>

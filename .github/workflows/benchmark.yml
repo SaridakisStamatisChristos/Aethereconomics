@@ -1,0 +1,26 @@
+name: Scientific workload evidence
+on:
+  push:
+    branches: ['feature/independent-economics-v2']
+    paths: ['scripts/benchmark.py','.github/workflows/benchmark.yml']
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -c constraints.txt .
+      - run: python scripts/benchmark.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: scientific-benchmark
+          path: |
+            benchmark-results.json
+            preview-data.json

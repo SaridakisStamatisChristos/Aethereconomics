@@ -1,0 +1,12 @@
+{
+  "model_id": "small_open_tariff",
+  "title": "small open tariff",
+  "parameters": {
+    "demand_intercept": 100,
+    "demand_slope": 2,
+    "supply_intercept": 20,
+    "supply_slope": 2,
+    "world_price": 40,
+    "tariff": 10
+  }
+}

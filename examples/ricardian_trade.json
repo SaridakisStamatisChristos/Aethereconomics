@@ -1,0 +1,21 @@
+{
+  "model_id": "ricardian_trade",
+  "title": "ricardian trade",
+  "parameters": {
+    "country_a": {
+      "label": "A",
+      "labor": 100,
+      "labor_x": 1,
+      "labor_y": 2,
+      "expenditure_share_x": 0.5
+    },
+    "country_b": {
+      "label": "B",
+      "labor": 100,
+      "labor_x": 4,
+      "labor_y": 2,
+      "expenditure_share_x": 0.5
+    },
+    "world_relative_price_x": 1
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "model_id": "forecast_evaluation",
+  "title": "forecast evaluation",
+  "parameters": {
+    "values": [
+      10,
+      12,
+      11,
+      13,
+      12,
+      15,
+      14,
+      16,
+      15,
+      18,
+      16,
+      19,
+      18,
+      20,
+      19,
+      22,
+      21,
+      24,
+      23,
+      25
+    ],
+    "horizon": 2,
+    "min_train": 10,
+    "season": 4,
+    "ar_lags": 1,
+    "origin_step": 2
+  }
+}

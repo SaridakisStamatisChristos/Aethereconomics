@@ -1,0 +1,25 @@
+{
+  "model_id": "randomized_means",
+  "title": "randomized means",
+  "parameters": {
+    "outcome": [
+      1,
+      2,
+      4,
+      5
+    ],
+    "assignment": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "unit_ids": [
+      "a",
+      "b",
+      "c",
+      "d"
+    ],
+    "design": "complete_randomization"
+  }
+}

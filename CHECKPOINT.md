@@ -18,3 +18,7 @@ F2 and F3 scoped runs 47786780714 and 47786994293 succeeded. F4 benchmark job 47
 ## Native qualification repair
 
 First candidate 0ff5dbf0384e92f8877b04430d0bcf705ecdab2e: scoped run 47787526150 green. Native run 47787526265 failed Ubuntu browser test on both Python versions (44 other tests passed); test's string evaluation violated deliberate CSP. Switched to locator assertions without relaxing CSP; added explicit attachment header and harmless client disconnect handling. Requalify exact repaired SHA. Benchmark evidence and actual-output README graphic committed; benchmark run 47787263722 green.
+
+## Final scientific closure increment
+
+Audited all A–F anchors. Added explicit period continuity, data-bound labels, compatible declared monetary units and R-squared definition checks, numerical range guards, randomized invariant tests, every model family figure export, raw provenance and optional real FFmpeg test. Previous repaired native run 47787861451 passed Ubuntu/Python 3.12 at observation. New source changes require fresh exact-SHA native qualification. Retain all earlier runs as historical evidence.

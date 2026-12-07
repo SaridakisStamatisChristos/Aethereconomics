@@ -38,8 +38,12 @@ class Market(StrictModel):
           {"demand_intercept":100,"demand_slope":2,"supply_intercept":20,"supply_slope":2,"tax":10})
 def linear_market(p, settings):
     a,b,c,d,t = p.demand_intercept,p.demand_slope,p.supply_intercept,p.supply_slope,p.tax
-    q0 = max(0., (a-c)/(b+d))
-    q = max(0., (a-c-t)/(b+d))
+    denominator=math.fsum([b,d])
+    net=math.fsum([a,-c,-t])
+    q0 = max(0., (a-c)/denominator)
+    q = max(0., net/denominator)
+    if (a>c and q0==0) or (net>0 and q==0):
+        raise ScientificFailure("numerical_failure","positive equilibrium quantity underflow")
     buyer = a-b*q if q > 0 else None
     seller = buyer-t if buyer is not None else None
     regime = "interior" if q > 0 else "no_trade"
@@ -88,11 +92,18 @@ class Consumer(StrictModel):
 
 
 def demand(income, px, py, alpha):
-    return [alpha*income/px,(1-alpha)*income/py]
+    result=[alpha*income/px,(1-alpha)*income/py]
+    if (alpha>0 and result[0]==0) or (alpha<1 and result[1]==0):
+        raise ScientificFailure("numerical_failure","positive demand underflow")
+    return result
 
 
 def expenditure(income, px, py, nx, ny, alpha):
-    return income*math.exp(alpha*math.log(nx/px)+(1-alpha)*math.log(ny/py))
+    log_e=math.log(income)+alpha*(math.log(nx)-math.log(px))+(1-alpha)*(math.log(ny)-math.log(py))
+    value=math.exp(log_e)
+    if value==0:
+        raise ScientificFailure("numerical_failure","compensated expenditure underflow")
+    return value
 
 
 @register("cobb_douglas", "Two-good Cobb–Douglas demand and Hicks/Slutsky decomposition",
@@ -114,7 +125,12 @@ def cobb_douglas(p, settings):
     iso_y = []
     if 0<a<1:
         log_u = a*math.log(old[0])+(1-a)*math.log(old[1])
-        iso_y = [math.exp((log_u-a*math.log(v))/(1-a)) for v in iso_x]
+        for v in iso_x:
+            try:
+                y=math.exp((log_u-a*math.log(v))/(1-a))
+                iso_y.append(y if y>0 else None)
+            except OverflowError:
+                iso_y.append(None)
     return ({"initial_demand":old,"new_demand":new,"compensated_income":e,
             "hicks_demand":hicks,"slutsky_income":s,"slutsky_demand":slutsky,
             "total_change":sub(new,old),"hicks_substitution":sub(hicks,old),
@@ -125,7 +141,8 @@ def cobb_douglas(p, settings):
             "income_elasticities":[1. if a>0 else None,1. if a<1 else None],
             "budget_x":x.tolist(),"budget_y":budget.tolist(),
             "isoquant_x":iso_x,"isoquant_y":iso_y},
-            ["Ordinal preferences; elasticity undefined for identically zero demand."])
+            ["Ordinal preferences; elasticity undefined for identically zero demand."]+
+            (["Some indifference-curve coordinates lie outside floating-point range; plotted gaps are retained."] if None in iso_y else []))
 
 
 class Firm(StrictModel):

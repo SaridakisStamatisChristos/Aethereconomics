@@ -5,6 +5,8 @@ from dataclasses import dataclass
 from importlib.metadata import PackageNotFoundError, version
 from typing import Callable
 import platform
+import shutil
+import numpy as np
 
 from pydantic import ValidationError
 
@@ -71,7 +73,7 @@ def doctor():
             "target_python": platform.python_version_tuple()[:2] in
             [("3", "11"), ("3", "12")],
             "missing": [k for k, v in deps.items() if v == "not-installed"],
-            "models": sorted(load_models())}
+            "models": sorted(load_models()),"optional":{"ffmpeg":shutil.which("ffmpeg") is not None}}
 
 
 def model_catalog():
@@ -83,14 +85,84 @@ def model_catalog():
             for m in load_models().values()]
 
 
+def bound_unit(project, field):
+    b=project.bindings.get(field)
+    if b is None or b.orientation!="vector":
+        return None
+    d=project.datasets.get(b.dataset)
+    return d.units.get(b.columns[0]) if d else None
+
+
+def resolved_units(project,model,params):
+    units=dict(model.units)
+    if model.name=="price_indices":
+        units={k:u.model_copy(update={"price_base":params.labels[params.base]}) for k,u in units.items()}
+    for field,metric in (("income","mean_income"),("outcome","estimate")):
+        u=bound_unit(project,field)
+        if u is not None and metric in units:
+            units[metric]=u
+    # Declaring a concrete model currency/base is metadata, never a conversion.
+    currencies=set(); bases=set()
+    for metric,declared in project.units.items():
+        expected=units.get(metric)
+        if expected is None:
+            raise ContractError(f"unknown unit for {metric}")
+        changes={}
+        if expected.currency=="model_currency":
+            changes["currency"]=declared.currency
+            currencies.add(declared.currency)
+        if expected.price_base=="declared base":
+            changes["price_base"]=declared.price_base
+            bases.add(declared.price_base)
+        if expected.frequency=="none" and project.time.frequency!="none":
+            changes["frequency"]=project.time.frequency
+        if expected.model_copy(update=changes)!=declared:
+            raise ContractError(f"incompatible unit for {metric}")
+    if len(currencies)>1 or len(bases)>1:
+        raise ContractError("inconsistent currency or price base across model metrics")
+    for key,u in units.items():
+        changes={}
+        if currencies and u.currency=="model_currency":
+            changes["currency"]=next(iter(currencies))
+        if bases and u.price_base=="declared base":
+            changes["price_base"]=next(iter(bases))
+        if u.frequency=="none" and project.time.frequency!="none":
+            changes["frequency"]=project.time.frequency
+        units[key]=u.model_copy(update=changes)
+    if model.name=="economic_series":
+        value_unit=bound_unit(project,"values")
+        deflator_unit=bound_unit(project,"deflator")
+        if params.deflator is not None and value_unit is not None and value_unit.basis!="nominal":
+            raise ContractError("deflation requires nominal monetary values when input units are declared")
+        if deflator_unit is not None and (deflator_unit.basis!="index" or
+                                         deflator_unit.price_base!=params.deflator_base_label):
+            raise ContractError("deflator unit/base differs from declared normalization")
+        if value_unit is not None:
+            units["values"]=value_unit
+            if params.deflator is not None:
+                units["real_values"]=value_unit.model_copy(update={"basis":"real","price_base":params.deflator_base_label})
+    return units
+
+
+def regular_time(axis):
+    if axis is None or axis.frequency=="none" or not axis.labels:
+        return
+    import pandas as pd
+    freq={"day":"D","month":"M","quarter":"Q","year":"Y"}[axis.frequency]
+    try:
+        index=pd.PeriodIndex(axis.labels,freq=freq)
+    except (ValueError,TypeError) as exc:
+        raise ContractError("time labels do not parse at declared frequency") from exc
+    ordinals=index.asi8
+    if len(ordinals)>1 and not np.all(np.diff(ordinals)==1):
+        raise ContractError("irregular declared time axis; supply explicit missing periods")
+
+
 def validate(project):
     project = Project.model_validate(project)
     model = load_models().get(project.model_id)
     if model is None:
         raise ContractError(f"unknown model: {project.model_id}")
-    for metric, unit in project.units.items():
-        if metric not in model.units or model.units[metric] != unit:
-            raise ContractError(f"incompatible or unknown unit for {metric}")
     parameters=dict(project.parameters)
     axes=[]
     for field,binding in project.bindings.items():
@@ -107,11 +179,25 @@ def validate(project):
         parameters[field]=list(values[0]) if binding.orientation=="vector" else [list(row) for row in zip(*values)]
     if axes and any(axis!=axes[0] for axis in axes):
         raise ContractError("bound datasets have incompatible time axes")
+    declared=project.time if project.time.labels else axes[0] if axes else None
+    if declared and "labels" in model.schema.model_fields and not parameters.get("labels"):
+        parameters["labels"]=list(declared.labels)
     params=model.schema.model_validate(parameters)
     labels=getattr(params,"labels",None)
-    declared=project.time if project.time.labels else axes[0] if axes else None
     if declared and labels is not None and list(labels)!=declared.labels:
         raise ContractError("model labels differ from declared time axis")
+    if model.name in ("forecast_evaluation","economic_series"):
+        regular_time(declared)
+    if model.name=="price_indices":
+        for field in ("prices","quantities"):
+            b=project.bindings.get(field)
+            if b and b.orientation=="rows":
+                d=project.datasets[b.dataset]
+                declared_units=[d.units.get(c) for c in b.columns]
+                monetary=[u for u in declared_units if u is not None and u.currency]
+                if monetary and len({(u.currency,u.basis,u.scale,u.price_base) for u in monetary})!=1:
+                    raise ContractError("inconsistent basket currency, basis or scale")
+    resolved_units(project,model,params)
     return project, model, params
 
 
@@ -123,9 +209,13 @@ def run(project) -> Result:
     status, warnings, values = Status.OK, [], {}
     units=dict(model.units)
     axis=project.time
+    executing=False
     try:
         _, _, params = validate(project)
-        values, warnings = model.function(params, project.settings)
+        units=resolved_units(project,model,params)
+        executing=True
+        with np.errstate(over="raise",invalid="raise",divide="raise"):
+            values, warnings = model.function(params, project.settings)
         canonical(values)
         if not axis.labels:
             axes=[project.datasets[b.dataset].time for b in project.bindings.values()
@@ -136,15 +226,14 @@ def run(project) -> Result:
                 axis=TimeAxis(labels=[str(x) for x in values["labels"]])
             elif "period" in values:
                 axis=TimeAxis(labels=[str(x) for x in values["period"]])
-        if model.name=="price_indices":
-            units={k:u.model_copy(update={"price_base":values["base_label"]})
-                   for k,u in units.items()}
     except ValidationError as exc:
         status, warnings = Status.INVALID, [str(exc)]
         values = {}
     except ScientificFailure as exc:
         status, warnings, values = Status(exc.status), [str(exc)], {}
-    except (OverflowError, FloatingPointError, ContractError, ArithmeticError, RuntimeError) as exc:
+    except ContractError as exc:
+        status, warnings, values = (Status.NUMERICAL_FAILURE if executing else Status.INVALID), [str(exc)], {}
+    except (OverflowError, FloatingPointError, ArithmeticError, RuntimeError) as exc:
         status, warnings, values = Status.NUMERICAL_FAILURE, [str(exc)], {}
     except ValueError as exc:
         status, warnings, values = Status.INVALID, [str(exc)], {}
@@ -164,6 +253,12 @@ def compare(baseline: Result, alternative: Result, metric: str):
         raise ContractError("comparison definitions or time axes differ")
     if metric not in baseline.units or baseline.units[metric] != alternative.units.get(metric):
         raise ContractError("comparison unit mismatch or unknown metric")
+    if baseline.status==alternative.status==Status.OK and baseline.model_id=="linear_regression" and metric=="r_squared":
+        _,_,a_params=validate(baseline.input)
+        _,_,b_params=validate(alternative.input)
+        if (a_params.y,a_params.weights,a_params.intercept,baseline.values.get("kept_rows")) != (
+                b_params.y,b_params.weights,b_params.intercept,alternative.values.get("kept_rows")):
+            raise ContractError("R-squared comparison requires the same outcome, weights, intercept convention and sample")
     a, b = baseline.values.get(metric), alternative.values.get(metric)
     valid = (baseline.status == alternative.status == Status.OK and
              type(a) in (float, int) and type(b) in (float, int))

@@ -155,7 +155,7 @@ def solow(p,s):
 
 class ISLM(StrictModel):
     autonomous_consumption: Nonnegative
-    marginal_propensity: InteriorShare
+    marginal_propensity: Annotated[Number,Field(ge=0,lt=1)]
     taxes: Nonnegative
     autonomous_investment: Nonnegative
     interest_sensitivity: Nonnegative

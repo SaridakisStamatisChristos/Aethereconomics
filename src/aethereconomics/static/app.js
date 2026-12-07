@@ -269,7 +269,7 @@ function resultBlock(item,label){
  const bundle=el("a","Download research ZIP");bundle.href="/api/export/"+item.sha256;bundle.download=item.sha256+".zip";const exportLine=el("p");exportLine.append(bundle);root.append(exportLine);
  const warn=el("div",undefined,"warning-list");for(const w of r.warnings||[])warn.append(el("p",w));if(warn.childNodes.length)root.append(warn);
  const metrics=el("div",undefined,"metric-grid");
- for(const [k,v] of Object.entries(r.values||{})){if(typeof v!=="number"&&typeof v!=="boolean"&&typeof v!=="string"&&v!==null)continue;const m=el("div",undefined,"metric");m.append(el("span",title(k)),el("strong",fmt(v)));const u=r.units?.[k];if(u)m.append(el("span",u.quantity+" · "+u.scale));metrics.append(m)}
+ for(const [k,v] of Object.entries(r.values||{})){if(typeof v!=="number"&&typeof v!=="boolean"&&typeof v!=="string"&&v!==null)continue;const m=el("div",undefined,"metric");m.append(el("span",title(k)),el("strong",fmt(v)));const u=r.units?.[k];if(u)m.append(el("span",[u.quantity,u.scale,u.currency,u.price_base,u.frequency!=="none"?u.frequency:null,u.stock_flow!=="not_applicable"?u.stock_flow:null].filter(Boolean).join(" · ")));metrics.append(m)}
  if(metrics.childNodes.length)root.append(metrics);
  const figures=el("div",undefined,"chart-grid");for(const c of item.charts||[])figures.append(chart(c));root.append(figures);
  const details=el("details",undefined,"fold");details.append(el("summary","Complete numerical artifact and provenance"),el("pre",pretty(r)));root.append(details);

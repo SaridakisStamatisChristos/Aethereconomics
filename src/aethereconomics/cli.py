@@ -37,6 +37,17 @@ def main(argv=None):
     exp = sub.add_parser("export")
     exp.add_argument("result", type=Path)
     exp.add_argument("directory", type=Path)
+    bun=sub.add_parser("bundle")
+    bun.add_argument("result",type=Path)
+    bun.add_argument("output",type=Path)
+    bun.add_argument("--raw-root",type=Path)
+    rep=sub.add_parser("replay")
+    rep.add_argument("bundle",type=Path)
+    anim=sub.add_parser("animate")
+    anim.add_argument("result",type=Path)
+    anim.add_argument("output",type=Path)
+    anim.add_argument("--fps",type=int,default=12)
+    anim.add_argument("--max-frames",type=int,default=120)
     args = parser.parse_args(argv)
     exit_code = 0
     try:
@@ -44,6 +55,16 @@ def main(argv=None):
             from .workbench import serve
             serve(args.root,args.port,args.workers)
             return 0
+        elif args.command=="bundle":
+            from .bundles import create_bundle
+            value=create_bundle(load_result(args.result),args.output,args.raw_root)
+        elif args.command=="replay":
+            from .bundles import replay_bundle
+            value=replay_bundle(args.bundle)
+            exit_code=0 if value["semantic_match"] else 2
+        elif args.command=="animate":
+            from .animation import animate
+            value=animate(load_result(args.result),args.output,args.fps,args.max_frames)
         elif args.command=="export":
             from .exports import export_result
             value=export_result(load_result(args.result), args.directory)

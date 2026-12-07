@@ -9,3 +9,7 @@ __all__ = ["Project", "Dataset", "Unit", "TimeAxis", "Settings", "Result",
 
 from .exports import export_result
 __all__.append("export_result")
+
+from .bundles import create_bundle, verify_bundle, replay_bundle
+from .animation import animate
+__all__ += ["create_bundle", "verify_bundle", "replay_bundle", "animate"]

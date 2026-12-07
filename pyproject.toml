@@ -15,6 +15,7 @@ dependencies = [
 ]
 [project.optional-dependencies]
 test = ["pytest>=8,<9"]
+browser = ["playwright>=1.50,<2"]
 [project.scripts]
 aethereconomics = "aethereconomics.cli:main"
 [tool.setuptools.packages.find]
@@ -22,6 +23,7 @@ where = ["src"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-ra"
+markers = ["browser: native Chromium qualification"]
 
 [tool.setuptools.package-data]
 aethereconomics = ["static/*.html", "static/*.js", "static/*.css"]

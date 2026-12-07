@@ -24,11 +24,11 @@ All acceptance criteria derive from the 2026-12-06 independent master handoff. A
 | D3 | D1,C1 | Price indices, rebasing, growth, logs, deflation, weighted inequality | IMPLEMENTED_UNVERIFIED |
 | D4 | D1,D2 | Naive/seasonal/AR, rolling and expanding evaluation, leakage and failures | IMPLEMENTED_UNVERIFIED |
 | D5 | D1,D2 | 2x2 DiD and randomized difference in means, design limits | IMPLEMENTED_UNVERIFIED |
-| E1 | A5,B5,C5,D5 | Local browser, model search, forms, dataset import/preview, persistence, parity | OPEN |
-| E2 | E1 | Scientific graphics for every model family and numeric parity | OPEN |
-| E3 | E1,E2 | Compatible comparison, deltas, sweeps, distinct evidence classes | OPEN |
-| E4 | E1,E2 | Bounded responsive runs, cancellation/recovery, accessible errors | OPEN |
-| E5 | E1–E4 | 18+ editable examples, every model covered, browser smoke | OPEN |
+| E1 | A5,B5,C5,D5 | Local browser, model search, forms, dataset import/preview, persistence, parity | IMPLEMENTED_UNVERIFIED |
+| E2 | E1 | Scientific graphics for every model family and numeric parity | IMPLEMENTED_UNVERIFIED |
+| E3 | E1,E2 | Compatible comparison, deltas, sweeps, distinct evidence classes | IMPLEMENTED_UNVERIFIED |
+| E4 | E1,E2 | Bounded responsive runs, cancellation/recovery, accessible errors | IMPLEMENTED_UNVERIFIED |
+| E5 | E1–E4 | 18+ editable examples, every model covered, browser smoke | IMPLEMENTED_UNVERIFIED |
 | F1 | E5 | JSON/CSV/SVG/PNG/self-contained HTML, semantic replay | OPEN |
 | F2 | E5,F1 | Research bundle, manifest, replay, optional trajectory FFmpeg | OPEN |
 | F3 | A5,B5,C5,D5,E5,F1,F2 | Analytic/property/adversarial tests, native matrix, offline wheel, independence | OPEN |

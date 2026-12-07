@@ -18,6 +18,6 @@ jobs:
         with:
           python-version: '3.11'
       - run: python -m pip install -c constraints.txt -e '.[test]'
-      - run: python -m pytest -q
+      - run: python -m pytest -q -m 'not browser'
       - run: aethereconomics doctor
       - run: aethereconomics run examples/diagnostic_sum.json

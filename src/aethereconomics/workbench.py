@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 import hashlib
+import base64
+import binascii
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from importlib.resources import files
 from pathlib import Path
@@ -170,9 +172,19 @@ class Handler(BaseHTTPRequestHandler):
                 p,m,_=validate(data)
                 answer={"valid":True,"model":m.name,"sha256":digest(p)}
             elif path=="/api/dataset":
-                if not isinstance(data,dict) or set(data)!={"csv","schema"} or not isinstance(data["csv"],str):
-                    raise ContractError("CSV text and explicit schema required")
-                raw=data["csv"].encode("utf-8")
+                if not isinstance(data,dict) or set(data) not in ({"csv","schema"},{"csv_base64","schema"}):
+                    raise ContractError("CSV bytes or text and explicit schema required")
+                if "csv_base64" in data:
+                    if not isinstance(data["csv_base64"],str):
+                        raise ContractError("base64 CSV must be a string")
+                    try:
+                        raw=base64.b64decode(data["csv_base64"],validate=True)
+                    except (ValueError,binascii.Error) as exc:
+                        raise ContractError("invalid base64 CSV") from exc
+                else:
+                    if not isinstance(data["csv"],str):
+                        raise ContractError("CSV text must be a string")
+                    raw=data["csv"].encode("utf-8")
                 d=import_csv(raw,data["schema"])
                 target=contained(self.server.root,f"raw/{d.raw_sha256}")
                 if target.exists() and hashlib.sha256(read_bounded(target)).hexdigest()!=d.raw_sha256:

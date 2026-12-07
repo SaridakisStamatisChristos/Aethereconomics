@@ -1,43 +1,44 @@
 # Independent v2.0 closure register
 
-All acceptance criteria derive from the 2026-12-06 independent master handoff. A package is VERIFIED only once every criterion has observed evidence. No release label or merge without approval.
+Authority: [master handoff v2.0](MASTER_HANDOFF_V2.md). Scientific and packaging qualification applies to exact tested source `7dfeb40a76951ff3f1f35755e9f532e328b0734a` (native run [47793382185](https://github.com/SaridakisStamatisChristos/Aethereconomics/actions/runs/47793382185), scoped [47793382144](https://github.com/SaridakisStamatisChristos/Aethereconomics/actions/runs/47793382144)). Every named test below ran in the successful full native suite, except the explicitly conditional real-FFmpeg test, which was skipped. VERIFIED denotes bounded v2 acceptance, not proof for arbitrary inputs or a released product. No user-accepted deviations, merge or tag.
 
-| ID | Depends | Acceptance anchor | State |
-|---|---|---|---|
-| A1 | — | Installable src package, constraints, registry, doctor, clean wheel Windows/Ubuntu, offline and independent | IMPLEMENTED_UNVERIFIED |
-| A2 | A1 | Typed contracts, domain/boolean/NaN/unknown/duplicate/unit rejection, roundtrip | IMPLEMENTED_UNVERIFIED |
-| A3 | A2 | Atomic revisions, hashes, raw provenance, bounded imports, explicit migrations, tamper/traversal/conflict/interruption | IMPLEMENTED_UNVERIFIED |
-| A4 | A2,A3 | Unified execution, settings, seeds, failure taxonomy, comparisons, replay and failed cells | IMPLEMENTED_UNVERIFIED |
-| A5 | A1–A4 | SDK/CLI, fixture, parity, offline diagnostics | IMPLEMENTED_UNVERIFIED |
-| B1 | A5 | Supply/demand, no trade, taxes/subsidies, price controls, rationing, welfare identities | IMPLEMENTED_UNVERIFIED |
-| B2 | B1 | Cobb–Douglas demand, compensation, elasticities, boundary and numerical oracle | IMPLEMENTED_UNVERIFIED |
-| B3 | B1 | Firm costs, supply, monopoly, Cournot, nonnegative KKT and best responses | IMPLEMENTED_UNVERIFIED |
-| B4 | A5 | Pure Nash, dominance, 2x2 mixed support, ties and degeneracy | IMPLEMENTED_UNVERIFIED |
-| B5 | B1–B4 | Comparative statics, sweeps, sensitivity, visualization data, failed cells | IMPLEMENTED_UNVERIFIED |
-| C1 | A5 | National income, deflator, growth accounting, discrepancy | IMPLEMENTED_UNVERIFIED |
-| C2 | A5 | Leontief, productivity, conditioning, residuals, permutation | IMPLEMENTED_UNVERIFIED |
-| C3 | A5 | Discrete Solow steady state and transition, positivity and residuals | IMPLEMENTED_UNVERIFIED |
-| C4 | A5 | Multiplier, linear IS-LM, dynamics, eigenvalues, impulse response | IMPLEMENTED_UNVERIFIED |
-| C5 | B1,C2 | Comparative advantage, autarky, bounded trade/tariff welfare | IMPLEMENTED_UNVERIFIED |
-| D1 | A5 | CSV schema, dates, missingness, joins, immutable transformations | IMPLEMENTED_UNVERIFIED |
-| D2 | D1 | OLS/WLS, HC3, intervals, influence, rank/conditioning, independent oracle | IMPLEMENTED_UNVERIFIED |
-| D3 | D1,C1 | Price indices, rebasing, growth, logs, deflation, weighted inequality | IMPLEMENTED_UNVERIFIED |
-| D4 | D1,D2 | Naive/seasonal/AR, rolling and expanding evaluation, leakage and failures | IMPLEMENTED_UNVERIFIED |
-| D5 | D1,D2 | 2x2 DiD and randomized difference in means, design limits | IMPLEMENTED_UNVERIFIED |
-| E1 | A5,B5,C5,D5 | Local browser, model search, forms, dataset import/preview, persistence, parity | IMPLEMENTED_UNVERIFIED |
-| E2 | E1 | Scientific graphics for every model family and numeric parity | IMPLEMENTED_UNVERIFIED |
-| E3 | E1,E2 | Compatible comparison, deltas, sweeps, distinct evidence classes | IMPLEMENTED_UNVERIFIED |
-| E4 | E1,E2 | Bounded responsive runs, cancellation/recovery, accessible errors | IMPLEMENTED_UNVERIFIED |
-| E5 | E1–E4 | 18+ editable examples, every model covered, browser smoke | IMPLEMENTED_UNVERIFIED |
-| F1 | E5 | JSON/CSV/SVG/PNG/self-contained HTML, semantic replay | IMPLEMENTED_UNVERIFIED |
-| F2 | E5,F1 | Research bundle, manifest, replay, optional trajectory FFmpeg | IMPLEMENTED_UNVERIFIED |
-| F3 | A5,B5,C5,D5,E5,F1,F2 | Analytic/property/adversarial tests, native matrix, offline wheel, independence | IMPLEMENTED_UNVERIFIED |
-| F4 | F1,F2,F3 | Repeat benchmarks, peak memory, graphical README, license and notices | IMPLEMENTED_UNVERIFIED |
-| F5 | F1–F4 | Exact SHA full qualification, independent reruns, closure ledger and notes | IMPLEMENTED_UNVERIFIED |
+| ID | Depends | Acceptance anchor | State | Implementation/evidence |
+|---|---|---|---|---|
+| A1 | — | Package, dependency constraints, registry, doctor, clean wheel and offline independence | VERIFIED | Native script: wheel build, no-index install, pip check, installed-path import, doctor; test_independent_dependency_boundary. |
+| A2 | A1 | Typed model/dataset/unit/time/result contracts, strict domains and schema roundtrip | VERIFIED | test_foundation.py, test_strict_contract; test_release_adversarial.py, test_scientific_properties.py; unit/base/time comparisons and typed result roundtrip. |
+| A3 | A2 | Atomic revisions, hashes, raw provenance, bounded import and explicit migration behavior | VERIFIED | test_project_store, test_interrupted_revision, test_schema_version_and_bounded_import, test_raw_provenance_bundle; native raw-byte upload. |
+| A4 | A2,A3 | Unified execution, settings, seed metadata, failure taxonomy and comparison plans | VERIFIED | test_replay_compare_and_failures, test_nested_csv_roundtrip_and_failed_cell, test_compare_currency_and_regression_definition; exact repeat and failure retention. |
+| A5 | A1–A4 | Functional SDK and CLI, executable fixture, offline diagnostics | VERIFIED | test_sdk_cli_parity; native installed CLI doctor, run, bundle, replay, and guarded execution. |
+| B1 | A5 | Linear market, tax/subsidy, no trade, controls, efficient rationing, welfare | VERIFIED | test_market_welfare, test_control_corner, test_price_floor_and_invalid_consumer, test_random_market_welfare. |
+| B2 | B1 | Cobb–Douglas interior/corners, compensation, demand, elasticities and adding-up | VERIFIED | test_consumer_numerical (SciPy independent optimum); test_price_floor_and_invalid_consumer checks invalid prices, Hicks utility and expenditure. |
+| B3 | B1 | Firm costs, competition, monopoly, Cournot, nonnegative best response | VERIFIED | test_cournot_best_responses (independent bounded minimization); test_competitive_monopoly_symmetric_cournot includes symmetric and zero-output cases. |
+| B4 | A5 | Finite pure Nash, dominance, 2x2 mixed support and degeneracy | VERIFIED | test_game_mixed_and_ties, test_huge_game_exact_certificate; exact rational support/payoff checks and representative deviation certificate. |
+| B5 | B1–B4 | Comparative statics, sweeps, sensitivity and failed cells | VERIFIED | test_sweep_regime_switch, test_nested_csv_roundtrip_and_failed_cell, test_gallery_numeric_chart_contract; deterministic baseline delta. |
+| C1 | A5 | National income identities, nominal/real deflator and growth accounting | VERIFIED | test_accounts; independent GDP, transfer exclusion, discrepancy and growth decomposition calculations. |
+| C2 | A5 | Productive Leontief solve, shock, conditioning and permutation | VERIFIED | test_leontief_independent_neumann_and_permutation; Neumann-series oracle and residual checks. |
+| C3 | A5 | Discrete Solow timing, fixed points, positivity, transition and growth | VERIFIED | test_solow_transition_fixed_point_and_corner; exact discrete transition and limiting-case fixtures. |
+| C4 | A5 | IS-LM and multiplier, linear dynamics, stability, impulse response | VERIFIED | test_is_lm_and_dynamic, test_singular_and_inconsistent_aggregate_system; analytic system and recurrence fixtures. |
+| C5 | B1,C2 | Comparative advantage, autarky, feasible trade and tariff welfare | VERIFIED | test_trade_balances_and_tariff; labor and value balances and import/autarky/export regime checks. |
+| D1 | A5 | Explicit typed CSV, dates/frequency, missingness, joins and transforms | VERIFIED | test_csv_and_join, test_regular_time_and_bound_labels, native browser CSV with BOM and raw SHA-256, dataset binding. |
+| D2 | D1 | OLS/WLS, HC3, confidence intervals, influence, rank and conditioning | VERIFIED | test_regression_independent (NumPy least squares and statsmodels whitened HC3), test_regression_rank_missing_leverage, test_invalid_weights_and_assignments. |
+| D3 | D1,C1 | Price indices, rebasing, growth, logs, deflation and weighted inequality | VERIFIED | test_price_series_gini, test_random_gini_pairwise_and_permutation, test_price_base_and_time_mismatch, test_deflator_base_must_match. |
+| D4 | D1,D2 | Naive, seasonal naive, AR and rolling/expanding held-out evaluation | VERIFIED | test_ar_known_fixture_and_no_leakage, test_rolling_seasonal_forecast_oracle, test_regular_time_and_bound_labels; failure retention and common scoring. |
+| D5 | D1,D2 | Conditional two-by-two DiD and randomized difference in means | VERIFIED | test_causal_design, test_invalid_weights_and_assignments; known hand contrasts, missing cells and ambiguous treatment/unit assignments. |
+| E1 | A5,B5,C5,D5 | Local browser, searchable validated editor, dataset preview, revision persistence and parity | VERIFIED | test_native_browser_workflow (market, save/reload, compare, CSV import, regression, downloaded result parity); test_http_parity_and_revision, test_sdk_cli_parity. |
+| E2 | E1 | Model-specific interactive chart data and figure fidelity | VERIFIED | test_gallery_numeric_chart_contract, test_all_gallery_chart_exports, test_bundle_plot_source; representative native browser SVG smoke; all model family chart PNG generation. |
+| E3 | E1,E2 | Side-by-side scenarios, baseline deltas, sweeps and distinct evidence classes | VERIFIED | test_job_persistence_and_compare, test_compare_currency_and_regression_definition, test_price_base_and_time_mismatch, test_nested_csv_roundtrip_and_failed_cell; native compare. |
+| E4 | E1,E2 | Bounded workers, safe cancellation, saved experiments and recovery | VERIFIED | test_cancel_queue_and_sweep, test_recovery_marks_interruption, test_exclusive_workbench_root, test_interrupted_revision, test_http_parity_and_revision. |
+| E5 | E1–E4 | 18+ editable examples, every registry model covered, browser smoke | VERIFIED | test_gallery_numeric_chart_contract and test_all_gallery_chart_exports; 22 guided experiments across 19 registry models (18 economic + diagnostic); native browser test. |
+| F1 | E5 | Canonical JSON, typed CSV, chart data, SVG/PNG and self-contained HTML | VERIFIED | test_report_roundtrip, test_typed_csv, test_nested_csv_roundtrip_and_failed_cell, test_all_gallery_chart_exports; actual browser download/replay. |
+| F2 | E5,F1 | Research bundles, manifest, integrity, replay and optional animation capability | VERIFIED | test_bundle_replay_and_corruption, test_archive_traversal, test_raw_provenance_bundle, test_optional_animation_unavailable; native bundle replay. Real FFmpeg encoding skipped on all four runners; optional conditional capability not positively qualified. |
+| F3 | A5,B5,C5,D5,E5,F1,F2 | Analytic oracles, property/adversarial tests, native clean-wheel and offline independence | VERIFIED | Full native matrix 47793382185: 60 mandatory tests + 45 reruns per cell, no-index install and guarded runtime; test_independent_dependency_boundary. Source scan of 24 runtime files. |
+| F4 | F1,F2,F3 | Repeated scientific workload measurements, graphical README, licensing, installation docs | VERIFIED | Benchmark 47787263722 on historical SHA d6bd8cd: five workloads, three measurements each, semantic parity, Python peak allocations. Actual-data SVG, MIT license, dependency notices and native license inventories. |
+| F5 | F1–F4 | Freeze and qualify exact candidate, publish evidence ledger and checkpoint | VERIFIED | Native run 47793382185 at exact tested SHA 7dfeb40, scoped 47793382144; per-job manifest and SHA-256 records, report, release notes and checkpoint. Documentation-only descendants are not separately built wheels. |
 
-## Assumptions
-- Standard Python browser server with local-only binding planned; no SaaS infrastructure.
-- Strict Pydantic contracts; NumPy/SciPy/pandas/statsmodels/Matplotlib for scientific work.
-- Explicit failure states instead of silent substitution. The diagnostic model is infrastructure, not an economic result.
-- Scoped Ubuntu CI during development; Windows/Ubuntu 3.11/3.12 wheel and browser matrix at F5.
-- Candidate direct constraints are not a fully transitive lock. Native evidence and dependency notices remain open.
+## Evidence conventions and limits
+
+- Exact command vectors, environment, wheel hashes, and artifact SHA-256s are in [evidence](evidence/). See [qualification report](QUALIFICATION_REPORT.md) for matrix, historical failures, benchmark provenance, optional scope and nonclaims.
+- Native CI uses GitHub-hosted Windows and Ubuntu runner labels, not physical user hardware. The offline test uses no-index installation after dependency acquisition, a Python socket guard and browser request routing; it is not an OS-level air-gap certification.
+- Direct constraints are pinned, not a fully transitive lock; each native job publishes its resolved installed inventory. No binary dependency redistribution or bundled desktop installer is claimed.
+- FFmpeg is optional; the absent-capability path is tested, actual encoding remains unverified because no runner had the executable. No positive encoding claim.
+- G–L remain OPEN, outside this release and require explicit continuation approval.

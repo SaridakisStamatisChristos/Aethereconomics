@@ -1,0 +1,38 @@
+{
+  "source_sha": "7dfeb40a76951ff3f1f35755e9f532e328b0734a",
+  "run_id": 47793382185,
+  "artifacts": [
+    {
+      "id": 16048696091,
+      "name": "qualification-windows-latest-py3.12",
+      "bytes": 645413,
+      "expires_at": "2027-03-07T09:46:30Z",
+      "digest": "sha256:ec116de543c0ddb342f2e3b9f150af080540e78fe2b51c6b331ed055ac64254e",
+      "expired": false
+    },
+    {
+      "id": 16048092636,
+      "name": "qualification-ubuntu-latest-py3.12",
+      "bytes": 917227,
+      "expires_at": "2027-03-07T09:46:30Z",
+      "digest": "sha256:94581593d02ea787ae811b402e65197c6bdc368176d5dbe0a661ec534743b6d2",
+      "expired": false
+    },
+    {
+      "id": 16047862367,
+      "name": "qualification-ubuntu-latest-py3.11",
+      "bytes": 916151,
+      "expires_at": "2027-03-07T09:46:30Z",
+      "digest": "sha256:ac8777a327f0368430b502e2794ebc8eb285be4ce06978b141ed517e9ac47156",
+      "expired": false
+    },
+    {
+      "id": 16046139785,
+      "name": "qualification-windows-latest-py3.11",
+      "bytes": 645269,
+      "expires_at": "2027-03-07T09:46:30Z",
+      "digest": "sha256:0dd9f4dbac13ff812df3ecb227c08dc4a2e85206045301637c97924b15e80a58",
+      "expired": false
+    }
+  ]
+}

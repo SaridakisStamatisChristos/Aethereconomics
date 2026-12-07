@@ -22,3 +22,7 @@ First candidate 0ff5dbf0384e92f8877b04430d0bcf705ecdab2e: scoped run 47787526150
 ## Final scientific closure increment
 
 Audited all A–F anchors. Added explicit period continuity, data-bound labels, compatible declared monetary units and R-squared definition checks, numerical range guards, randomized invariant tests, every model family figure export, raw provenance and optional real FFmpeg test. Previous repaired native run 47787861451 passed Ubuntu/Python 3.12 at observation. New source changes require fresh exact-SHA native qualification. Retain all earlier runs as historical evidence.
+
+## Observed qualification and final acceptance coverage
+
+Exact source 8f9afb78ae5e880334f6d934fa4b904c8807133e: full native workflow 47788484378 passed all four jobs, each 52 passed / 1 optional FFmpeg skip and 24 critical reruns. Scoped run 47788484375 green. All 24 runtime source files and runtime dependency declarations scanned: no CIVITAS references. Added focused closure cases for B1–B3, C4, D2/D4/D5, F1 and a native browser CSV import/binding/SDK parity scenario, plus expanded independent rerun selection. Source logic unchanged; fresh native evidence required for this test/qualification increment. No merge or tag.

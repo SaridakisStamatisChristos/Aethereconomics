@@ -1,0 +1,138 @@
+{
+  "run_id": 47788484378,
+  "job_id": 146524540906,
+  "full_suite": {
+    "passed": 52,
+    "skipped": 1,
+    "failed": 0,
+    "optional_skip": "FFmpeg absent"
+  },
+  "critical_reruns": 24,
+  "source_sha": "8f9afb78ae5e880334f6d934fa4b904c8807133e",
+  "platform": "Windows-10-10.0.26100-SP0",
+  "python": "3.11.9",
+  "machine": "AMD64",
+  "wheel": "aethereconomics-0.1.0-py3-none-any.whl",
+  "wheel_sha256": "14cf6d35fe4e16376a4a47577235e3fd9d085719677a08658c5a1519dad2f018",
+  "commands": [
+    [
+      "C:\\hostedtoolcache\\windows\\Python\\3.11.9\\x64\\python.exe",
+      "-m",
+      "pip",
+      "wheel",
+      "--no-deps",
+      "--wheel-dir",
+      "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\tmp5c712g2f\\wheels",
+      "D:\\a\\Aethereconomics\\Aethereconomics"
+    ],
+    [
+      "C:\\hostedtoolcache\\windows\\Python\\3.11.9\\x64\\python.exe",
+      "-m",
+      "pip",
+      "download",
+      "--only-binary=:all:",
+      "-c",
+      "D:\\a\\Aethereconomics\\Aethereconomics\\constraints.txt",
+      "--dest",
+      "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\tmp5c712g2f\\wheels",
+      "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\tmp5c712g2f\\wheels\\aethereconomics-0.1.0-py3-none-any.whl[test,browser]"
+    ],
+    [
+      "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\tmp5c712g2f\\venv\\Scripts\\python.exe",
+      "-m",
+      "pip",
+      "install",
+      "--no-index",
+      "--find-links",
+      "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\tmp5c712g2f\\wheels",
+      "-c",
+      "D:\\a\\Aethereconomics\\Aethereconomics\\constraints.txt",
+      "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\tmp5c712g2f\\wheels\\aethereconomics-0.1.0-py3-none-any.whl[test,browser]"
+    ],
+    [
+      "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\tmp5c712g2f\\venv\\Scripts\\python.exe",
+      "-m",
+      "pip",
+      "check"
+    ],
+    [
+      "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\tmp5c712g2f\\venv\\Scripts\\python.exe",
+      "-m",
+      "playwright",
+      "install",
+      "chromium"
+    ],
+    [
+      "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\tmp5c712g2f\\venv\\Scripts\\python.exe",
+      "-c",
+      "import aethereconomics, pathlib, sys; p=pathlib.Path(aethereconomics.__file__).resolve(); assert pathlib.Path(sys.prefix).resolve() in p.parents, p; print(p)"
+    ],
+    [
+      "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\tmp5c712g2f\\venv\\Scripts\\python.exe",
+      "-m",
+      "pytest",
+      "D:\\a\\Aethereconomics\\Aethereconomics\\tests",
+      "-q",
+      "--junitxml",
+      "D:\\a\\Aethereconomics\\Aethereconomics\\qualification-artifacts\\tests.xml"
+    ],
+    [
+      "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\tmp5c712g2f\\venv\\Scripts\\python.exe",
+      "-m",
+      "aethereconomics.cli",
+      "doctor"
+    ],
+    [
+      "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\tmp5c712g2f\\venv\\Scripts\\python.exe",
+      "-m",
+      "aethereconomics.cli",
+      "run",
+      "D:\\a\\Aethereconomics\\Aethereconomics\\examples\\diagnostic_sum.json",
+      "--output",
+      "D:\\a\\Aethereconomics\\Aethereconomics\\qualification-artifacts\\diagnostic.json"
+    ],
+    [
+      "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\tmp5c712g2f\\venv\\Scripts\\python.exe",
+      "-m",
+      "aethereconomics.cli",
+      "bundle",
+      "D:\\a\\Aethereconomics\\Aethereconomics\\qualification-artifacts\\diagnostic.json",
+      "D:\\a\\Aethereconomics\\Aethereconomics\\qualification-artifacts\\diagnostic.zip"
+    ],
+    [
+      "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\tmp5c712g2f\\venv\\Scripts\\python.exe",
+      "-m",
+      "aethereconomics.cli",
+      "replay",
+      "D:\\a\\Aethereconomics\\Aethereconomics\\qualification-artifacts\\diagnostic.zip"
+    ],
+    [
+      "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\tmp5c712g2f\\venv\\Scripts\\python.exe",
+      "-m",
+      "pytest",
+      "D:\\a\\Aethereconomics\\Aethereconomics\\tests\\test_jobs_adversarial.py",
+      "D:\\a\\Aethereconomics\\Aethereconomics\\tests\\test_macro.py",
+      "D:\\a\\Aethereconomics\\Aethereconomics\\tests\\test_micro.py",
+      "D:\\a\\Aethereconomics\\Aethereconomics\\tests\\test_release_adversarial.py",
+      "-q",
+      "--junitxml",
+      "D:\\a\\Aethereconomics\\Aethereconomics\\qualification-artifacts\\independent-rerun.xml"
+    ],
+    [
+      "C:\\Users\\RUNNER~1\\AppData\\Local\\Temp\\tmp5c712g2f\\venv\\Scripts\\python.exe",
+      "D:\\a\\Aethereconomics\\Aethereconomics\\scripts\\license_inventory.py",
+      "D:\\a\\Aethereconomics\\Aethereconomics\\qualification-artifacts\\license-inventory.json"
+    ]
+  ],
+  "network_scope": "no-index wheel install; Python socket guard and browser request routing; not OS-level air gap",
+  "artifacts": {
+    "aethereconomics-0.1.0-py3-none-any.whl": "14cf6d35fe4e16376a4a47577235e3fd9d085719677a08658c5a1519dad2f018",
+    "diagnostic.json": "a228a95bf1cd44a6a5cd8cca3efb184b01130f95d2d2896119f7ada014a4b957",
+    "diagnostic.zip": "e9511c79c5fa99da2b03ed71b167ad29224ac5c9eaecbfff3f0220b2d35ca3c7",
+    "independent-rerun.xml": "4945ca74f37a695a36cfb0482b15177c5c99f47ca3c905f0a6983f2156102033",
+    "installed-versions.txt": "bea0a106fed2b0cf98f7ee0733207cfe6e706e80b8110bd9acb1b5a924e85f10",
+    "license-inventory.json": "3afa7f681bee05c03060d9409e260dfe379c1287ab2758e948459d8b83ce007d",
+    "tests.xml": "42c792ab369a508eda56541298421c0f32c9d2820b93e61cc87ea5953e0d1c40",
+    "workbench.png": "f0e00f7a24e9d602a16b712206e20fea908323954181f9e3b29de3faa5b1c6e7"
+  }
+}

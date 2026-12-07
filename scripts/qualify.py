@@ -69,7 +69,7 @@ socket.getaddrinfo=dns
     call([py,"-m","aethereconomics.cli","bundle",out/"diagnostic.json",out/"diagnostic.zip"],temp,guarded)
     call([py,"-m","aethereconomics.cli","replay",out/"diagnostic.zip"],temp,guarded)
     # Re-run the independent numerical and adversarial test modules.
-    names=[p for p in (root/"tests").glob("test_*.py") if any(k in p.name for k in ("micro","macro","game","trade","econometric","measurement","forecast","adversarial"))]
+    names=[p for p in (root/"tests").glob("test_*.py") if any(k in p.name for k in ("micro","macro","game","trade","econometric","measurement","forecast","adversarial","empirical","scientific_properties","acceptance_closure"))]
     assert names
     call([py,"-m","pytest",*names,"-q","--junitxml",out/"independent-rerun.xml"],temp,guarded)
     inventory=subprocess.check_output([py,"-m","pip","freeze"],cwd=temp,env={**env,**offline},text=True)

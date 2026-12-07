@@ -14,11 +14,11 @@ All acceptance criteria derive from the 2026-12-06 independent master handoff. A
 | B3 | B1 | Firm costs, supply, monopoly, Cournot, nonnegative KKT and best responses | IMPLEMENTED_UNVERIFIED |
 | B4 | A5 | Pure Nash, dominance, 2x2 mixed support, ties and degeneracy | IMPLEMENTED_UNVERIFIED |
 | B5 | B1–B4 | Comparative statics, sweeps, sensitivity, visualization data, failed cells | IMPLEMENTED_UNVERIFIED |
-| C1 | A5 | National income, deflator, growth accounting, discrepancy | OPEN |
-| C2 | A5 | Leontief, productivity, conditioning, residuals, permutation | OPEN |
-| C3 | A5 | Discrete Solow steady state and transition, positivity and residuals | OPEN |
-| C4 | A5 | Multiplier, linear IS-LM, dynamics, eigenvalues, impulse response | OPEN |
-| C5 | B1,C2 | Comparative advantage, autarky, bounded trade/tariff welfare | OPEN |
+| C1 | A5 | National income, deflator, growth accounting, discrepancy | IMPLEMENTED_UNVERIFIED |
+| C2 | A5 | Leontief, productivity, conditioning, residuals, permutation | IMPLEMENTED_UNVERIFIED |
+| C3 | A5 | Discrete Solow steady state and transition, positivity and residuals | IMPLEMENTED_UNVERIFIED |
+| C4 | A5 | Multiplier, linear IS-LM, dynamics, eigenvalues, impulse response | IMPLEMENTED_UNVERIFIED |
+| C5 | B1,C2 | Comparative advantage, autarky, bounded trade/tariff welfare | IMPLEMENTED_UNVERIFIED |
 | D1 | A5 | CSV schema, dates, missingness, joins, immutable transformations | OPEN |
 | D2 | D1 | OLS/WLS, HC3, intervals, influence, rank/conditioning, independent oracle | OPEN |
 | D3 | D1,C1 | Price indices, rebasing, growth, logs, deflation, weighted inequality | OPEN |

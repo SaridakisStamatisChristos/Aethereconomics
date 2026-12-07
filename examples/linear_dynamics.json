@@ -1,0 +1,25 @@
+{
+  "model_id": "linear_dynamics",
+  "title": "linear dynamics",
+  "parameters": {
+    "matrix": [
+      [
+        0.7,
+        0.1
+      ],
+      [
+        0.2,
+        0.5
+      ]
+    ],
+    "initial": [
+      1,
+      0
+    ],
+    "impulse": [
+      1,
+      0
+    ],
+    "periods": 30
+  }
+}

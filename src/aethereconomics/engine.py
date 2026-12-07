@@ -50,7 +50,7 @@ def diagnostic_sum(p, settings):
 
 
 def load_models():
-    from . import micro, games  # noqa: F401
+    from . import micro, games, macro, trade  # noqa: F401
     return REGISTRY
 
 

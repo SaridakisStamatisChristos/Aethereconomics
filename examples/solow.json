@@ -1,0 +1,13 @@
+{
+  "model_id": "solow",
+  "title": "solow",
+  "parameters": {
+    "capital_initial": 1,
+    "saving_rate": 0.25,
+    "depreciation": 0.05,
+    "population_growth": 0.01,
+    "technology_growth": 0.02,
+    "alpha": 0.33,
+    "periods": 100
+  }
+}

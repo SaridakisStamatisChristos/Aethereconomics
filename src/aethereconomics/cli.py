@@ -29,10 +29,22 @@ def main(argv=None):
         d.add_argument("--schema",type=Path,required=True)
         if command=="import":
             d.add_argument("--output",type=Path,required=True)
+    server=sub.add_parser("serve")
+    server.add_argument("--root",default=".aethereconomics")
+    server.add_argument("--port",type=int,default=8765)
+    server.add_argument("--workers",type=int,default=2)
+    sub.add_parser("gallery")
     args = parser.parse_args(argv)
     exit_code = 0
     try:
-        if args.command == "doctor":
+        if args.command=="serve":
+            from .workbench import serve
+            serve(args.root,args.port,args.workers)
+            return 0
+        elif args.command=="gallery":
+            from .gallery import gallery
+            value=gallery()
+        elif args.command == "doctor":
             value = doctor()
             exit_code = int(bool(value["missing"]) or not value["target_python"])
         elif args.command == "models":

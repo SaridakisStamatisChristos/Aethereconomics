@@ -1,0 +1,23 @@
+name: Scoped scientific development
+on:
+  push:
+    branches: ['feature/independent-economics-v2']
+    paths: ['src/**','tests/**','pyproject.toml','constraints.txt','examples/**','.github/workflows/scoped.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: scoped-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  ubuntu:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -c constraints.txt -e '.[test]'
+      - run: python -m pytest -q
+      - run: aethereconomics doctor
+      - run: aethereconomics run examples/diagnostic_sum.json

@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aethereconomics"
+version = "0.1.0"
+description = "Independent offline scientific economics workbench"
+readme = "README.md"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+  "numpy>=2.1,<3", "scipy>=1.14,<2", "pandas>=2.2,<3",
+  "statsmodels>=0.14.4,<0.15", "pydantic>=2.10,<3",
+  "matplotlib>=3.9,<4",
+]
+[project.optional-dependencies]
+test = ["pytest>=8,<9"]
+[project.scripts]
+aethereconomics = "aethereconomics.cli:main"
+[tool.setuptools.packages.find]
+where = ["src"]
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

@@ -168,6 +168,18 @@ class Settings(StrictModel):
     max_iterations: Annotated[int, Field(strict=True, ge=1, le=100000)] = 10000
 
 
+class DatasetBinding(StrictModel):
+    dataset: str
+    columns: list[str] = Field(min_length=1,max_length=50)
+    orientation: Literal["vector","rows"] = "vector"
+
+    @model_validator(mode="after")
+    def shape(self):
+        if len(set(self.columns))!=len(self.columns) or (self.orientation=="vector" and len(self.columns)!=1):
+            raise ValueError("invalid dataset column binding")
+        return self
+
+
 class Project(StrictModel):
     schema_version: Literal[1] = 1
     model_id: Annotated[str, Field(pattern=r"^[a-z][a-z0-9_]{0,79}$")]
@@ -177,6 +189,7 @@ class Project(StrictModel):
     time: TimeAxis = Field(default_factory=TimeAxis)
     title: str = "Untitled experiment"
     datasets: dict[str, Dataset] = Field(default_factory=dict)
+    bindings: dict[str, DatasetBinding] = Field(default_factory=dict)
 
     @model_validator(mode="after")
     def json_parameters(self):

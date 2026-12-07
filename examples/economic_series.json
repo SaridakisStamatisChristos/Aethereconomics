@@ -1,0 +1,29 @@
+{
+  "model_id": "economic_series",
+  "title": "economic series",
+  "parameters": {
+    "values": [
+      100,
+      110,
+      null,
+      125,
+      140
+    ],
+    "labels": [
+      "2020",
+      "2021",
+      "2022",
+      "2023",
+      "2024"
+    ],
+    "deflator": [
+      100,
+      105,
+      110,
+      115,
+      120
+    ],
+    "deflator_base_label": "2020",
+    "index_base": 0
+  }
+}

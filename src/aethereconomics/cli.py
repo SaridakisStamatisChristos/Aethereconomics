@@ -22,6 +22,13 @@ def main(argv=None):
     p.add_argument("baseline", type=Path)
     p.add_argument("alternative", type=Path)
     p.add_argument("metric")
+    dataset = sub.add_parser("dataset").add_subparsers(dest="dataset_command", required=True)
+    for command in ("inspect","import"):
+        d=dataset.add_parser(command)
+        d.add_argument("csv",type=Path)
+        d.add_argument("--schema",type=Path,required=True)
+        if command=="import":
+            d.add_argument("--output",type=Path,required=True)
     args = parser.parse_args(argv)
     exit_code = 0
     try:
@@ -38,6 +45,14 @@ def main(argv=None):
             exit_code = 0 if value.status == Status.OK else 2
             if args.output:
                 atomic_write(args.output, canonical(value))
+        elif args.command=="dataset":
+            from .data import import_csv, inspect
+            from .project import read_bounded
+            from .contracts import parse_json
+            data=import_csv(read_bounded(args.csv),parse_json(read_bounded(args.schema)))
+            if args.dataset_command=="import":
+                atomic_write(args.output,canonical(data))
+            value=inspect(data)
         else:
             value = compare(load_result(args.baseline), load_result(args.alternative),
                             args.metric)

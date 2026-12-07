@@ -50,7 +50,7 @@ def diagnostic_sum(p, settings):
 
 
 def load_models():
-    from . import micro, games, macro, trade  # noqa: F401
+    from . import micro, games, macro, trade, econometrics, measurement, forecasting  # noqa: F401
     return REGISTRY
 
 
@@ -91,7 +91,18 @@ def validate(project):
     for metric, unit in project.units.items():
         if metric not in model.units or model.units[metric] != unit:
             raise ContractError(f"incompatible or unknown unit for {metric}")
-    return project, model, model.schema.model_validate(project.parameters)
+    parameters=dict(project.parameters)
+    for field,binding in project.bindings.items():
+        if field in parameters:
+            raise ContractError(f"dataset binding conflicts with literal parameter {field}")
+        dataset=project.datasets.get(binding.dataset)
+        if dataset is None or set(binding.columns)-set(dataset.columns):
+            raise ContractError("dataset binding refers to missing dataset or column")
+        values=[dataset.columns[k] for k in binding.columns]
+        if project.time.labels and dataset.time.labels and project.time!=dataset.time:
+            raise ContractError("bound dataset time axis differs from experiment axis")
+        parameters[field]=list(values[0]) if binding.orientation=="vector" else [list(row) for row in zip(*values)]
+    return project, model, model.schema.model_validate(parameters)
 
 
 def run(project) -> Result:
@@ -109,7 +120,7 @@ def run(project) -> Result:
         values = {}
     except ScientificFailure as exc:
         status, warnings, values = Status(exc.status), [str(exc)], {}
-    except (OverflowError, FloatingPointError, ContractError) as exc:
+    except (OverflowError, FloatingPointError, ContractError, ArithmeticError, RuntimeError) as exc:
         status, warnings, values = Status.NUMERICAL_FAILURE, [str(exc)], {}
     except ValueError as exc:
         status, warnings, values = Status.INVALID, [str(exc)], {}

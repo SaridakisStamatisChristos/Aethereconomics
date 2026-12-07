@@ -19,11 +19,11 @@ All acceptance criteria derive from the 2026-12-06 independent master handoff. A
 | C3 | A5 | Discrete Solow steady state and transition, positivity and residuals | IMPLEMENTED_UNVERIFIED |
 | C4 | A5 | Multiplier, linear IS-LM, dynamics, eigenvalues, impulse response | IMPLEMENTED_UNVERIFIED |
 | C5 | B1,C2 | Comparative advantage, autarky, bounded trade/tariff welfare | IMPLEMENTED_UNVERIFIED |
-| D1 | A5 | CSV schema, dates, missingness, joins, immutable transformations | OPEN |
-| D2 | D1 | OLS/WLS, HC3, intervals, influence, rank/conditioning, independent oracle | OPEN |
-| D3 | D1,C1 | Price indices, rebasing, growth, logs, deflation, weighted inequality | OPEN |
-| D4 | D1,D2 | Naive/seasonal/AR, rolling and expanding evaluation, leakage and failures | OPEN |
-| D5 | D1,D2 | 2x2 DiD and randomized difference in means, design limits | OPEN |
+| D1 | A5 | CSV schema, dates, missingness, joins, immutable transformations | IMPLEMENTED_UNVERIFIED |
+| D2 | D1 | OLS/WLS, HC3, intervals, influence, rank/conditioning, independent oracle | IMPLEMENTED_UNVERIFIED |
+| D3 | D1,C1 | Price indices, rebasing, growth, logs, deflation, weighted inequality | IMPLEMENTED_UNVERIFIED |
+| D4 | D1,D2 | Naive/seasonal/AR, rolling and expanding evaluation, leakage and failures | IMPLEMENTED_UNVERIFIED |
+| D5 | D1,D2 | 2x2 DiD and randomized difference in means, design limits | IMPLEMENTED_UNVERIFIED |
 | E1 | A5,B5,C5,D5 | Local browser, model search, forms, dataset import/preview, persistence, parity | OPEN |
 | E2 | E1 | Scientific graphics for every model family and numeric parity | OPEN |
 | E3 | E1,E2 | Compatible comparison, deltas, sweeps, distinct evidence classes | OPEN |

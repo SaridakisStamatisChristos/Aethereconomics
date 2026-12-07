@@ -79,19 +79,25 @@ class Handler(BaseHTTPRequestHandler):
         # Do not log request data or user filenames.
         pass
 
-    def respond(self,status,data,mime="application/json; charset=utf-8"):
+    def respond(self,status,data,mime="application/json; charset=utf-8",filename=None):
         if mime.startswith("application/json"):
             data=canonical(data)
         self.send_response(status)
         self.send_header("Content-Type",mime)
         self.send_header("Content-Length",str(len(data)))
+        if filename:
+            self.send_header("Content-Disposition",f'attachment; filename="{filename}"')
         self.send_header("Cache-Control","no-store")
         self.send_header("X-Content-Type-Options","nosniff")
         self.send_header("Referrer-Policy","no-referrer")
         self.send_header("Content-Security-Policy","default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'none'")
         self.send_header("X-Frame-Options","DENY")
-        self.end_headers()
-        self.wfile.write(data)
+        try:
+            self.end_headers()
+            self.wfile.write(data)
+        except (BrokenPipeError,ConnectionResetError):
+            # Browser navigated away or cancelled the transfer.
+            return
 
     def authorized(self,mutation=False):
         port=self.server.server_port
@@ -165,7 +171,7 @@ class Handler(BaseHTTPRequestHandler):
                         target=Path(temp)/"research.zip"
                         create_bundle(parse_json(raw),target,self.server.root)
                         data=read_bounded(target,MAX_EXPORT)
-                    return self.respond(200,data,"application/zip")
+                    return self.respond(200,data,"application/zip",f"{h}.zip")
                 finally:
                     self.server.export_slot.release()
             elif path.startswith("/api/runs/"):

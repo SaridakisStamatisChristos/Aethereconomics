@@ -14,3 +14,7 @@ Exact rational 2x2 payoff geometry avoids overflow; run snapshots and artifact i
 ## F4/F5 qualification candidate
 
 F2 and F3 scoped runs 47786780714 and 47786994293 succeeded. F4 benchmark job 47787263722 started at d6bd8cd9a048bc412f5e245b4adff8b59d394abe. F5 adds native 4-cell clean wheel/browser qualification, network guards, license inventory, wheel hashes, independent rerun, screenshots, and browser research ZIP export. Do not mark the release verified before exact-SHA native checks and remaining evidence review. No merge or tag.
+
+## Native qualification repair
+
+First candidate 0ff5dbf0384e92f8877b04430d0bcf705ecdab2e: scoped run 47787526150 green. Native run 47787526265 failed Ubuntu browser test on both Python versions (44 other tests passed); test's string evaluation violated deliberate CSP. Switched to locator assertions without relaxing CSP; added explicit attachment header and harmless client disconnect handling. Requalify exact repaired SHA. Benchmark evidence and actual-output README graphic committed; benchmark run 47787263722 green.

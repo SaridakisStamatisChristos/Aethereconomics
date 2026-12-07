@@ -1,0 +1,7 @@
+# Microeconomic model assumptions
+
+- Linear market: inverse demand a−bq and inverse supply c+dq, positive slopes in magnitude. A per-unit tax is the buyer–seller wedge; negative tax is a subsidy. Controls apply to buyer price. Quantity is the short side at a binding control and welfare assumes efficient rationing. In no trade without a binding control, equilibrium price is a range rather than an invented point. The surplus benchmark is the untaxed efficient quantity. Positive trade at negative price is not supported.
+- Cobb–Douglas: two goods, positive income/prices, share in [0,1]. Boundary preferences are supported. Hicks compensation preserves initial utility; Slutsky income permits original basket. Utility is ordinal, not interpersonal welfare.
+- Firms: convex quadratic variable costs and sunk fixed costs. Competitive supply is at an exogenous price. Monopoly and Cournot use linear inverse demand and nonnegative quantities. Cournot uses a monotone total-output root with individual KKT checks. No entry or exit.
+- Games: pure Nash and strict pure dominance for bounded finite matrices. For 2x2, support-specific equilibrium sets are products of intervals with open/closed endpoints; degenerate continuums are represented explicitly. General mixed support is not admitted.
+- Sweeps preserve invalid cells; finite differences across regime changes are not presented as central derivatives.

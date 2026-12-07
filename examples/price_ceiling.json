@@ -1,0 +1,1 @@
+{"model_id":"linear_market","title":"Binding price ceiling","parameters":{"demand_intercept":100,"demand_slope":2,"supply_intercept":20,"supply_slope":2,"control":"ceiling","control_price":30}}

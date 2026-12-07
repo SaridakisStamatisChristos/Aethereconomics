@@ -1,0 +1,1 @@
+{"model_id":"firm_market","title":"Asymmetric Cournot","parameters":{"mode":"cournot","demand_intercept":100,"demand_slope":2,"marginal_intercepts":[10,20],"marginal_slopes":[1,2],"sunk_fixed_costs":[0,0]}}

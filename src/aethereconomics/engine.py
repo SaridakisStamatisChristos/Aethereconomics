@@ -50,7 +50,7 @@ def diagnostic_sum(p, settings):
 
 
 def load_models():
-    # Domain modules are added by subsequent dependency-ready campaigns.
+    from . import micro, games  # noqa: F401
     return REGISTRY
 
 
